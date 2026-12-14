@@ -1,0 +1,2953 @@
+\documentclass[letterpaper,reqno,11pt]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[hidelinks,linktoc=all]{hyperref}
+\hypersetup{pdftitle={The first positive Neumann eigenvalue at fixed perimeter},
+ pdfauthor={AI MANUSCRIPT},pdfsubject={Spectral geometry and the polar moment of inertia}}
+\setlength{\parskip}{1ex}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\mc}{\mathcal}
+\title{The first positive Neumann eigenvalue at fixed perimeter}
+\author{AI MANUSCRIPT}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textsc{AI use statement.}
+The maintainer credits GPT-6.3 Astra (Max) with the original proofs and their review,
+and Codex using GPT-6.3 Astra (Max) with the revision, the argument in
+Section~\ref{sec:scalar}, and the computational checks.
+\begin{abstract}
+We prove that among convex plane domains of perimeter $P$, the first
+positive Neumann eigenvalue is at most $16\pi^2/P^2$. Equality holds
+precisely for squares and equilateral triangles. The proof uses
+computer-assisted interval estimates. We also give an analytic proof of
+P\'olya's conjecture that the mean squared distance to the centroid is
+at least $P^2/108$, with equality only for equilateral triangles.
+\end{abstract}
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+A square of side $a$ has first positive Neumann eigenvalue $\pi^2/a^2$
+by separation of variables. For an equilateral triangle of side $a$
+the value is $16\pi^2/(9a^2)$ \cite[Theorem~3.1]{LS}. Thus the two
+eigenvalues agree when the perimeters agree. At Oberwolfach in 2009,
+Laugesen asked whether these two shapes maximize the eigenvalue among
+convex plane domains of given perimeter \cite[p.~405, \S2(3)]{OW}.
+Laugesen and Siudeja posed the problem in print
+\cite[Problem~9.2]{LS}.
+
+Let $\Omega\subset\R^2$ be a nonempty bounded convex open set.
+Write $K=\overline\Omega$, $P=\mathcal H^1(\partial K)$ and
+$A=|\Omega|$. We use the convention
+\[
+ \mu_1=\inf_{\substack{u\in H^1(\Omega),\ u\ne0\\\int_\Omega u=0}}
+               \frac{\int_\Omega|\nabla u|^2}{\int_\Omega u^2}.
+\]
+The product $P^2\mu_1$ is invariant under dilations. We prove the
+conjecture stated by Henrot, Lemenant and Lucardesi
+\cite[Conjecture~1.1]{HLL}.
+\begin{theorem}\label{thm:main}
+Every nonempty bounded convex open set $\Omega\subset\R^2$ satisfies
+\[
+                        P^2\mu_1\le 16\pi^2 .
+\]
+Equality holds exactly for squares and equilateral triangles.
+\end{theorem}
+
+The coordinate functions relate this problem to a conjecture of
+P\'olya \cite[p.~234, Conjecture~I]{Polya}. Let
+\[
+ b=\frac1A\int_\Omega x\dd x,\qquad I=\int_\Omega |x-b|^2\dd x,
+ \qquad T=\frac IA .
+\]
+Testing with $x_i-b_i$ and summing over $i=1,2$ gives $\mu_1T\le2$.
+Thus a large eigenvalue requires a small mean squared distance $T$
+to the centroid. Our second theorem gives the sharp lower bound for
+$T$ at fixed perimeter.
+\begin{theorem}\label{thm:polya}
+For every planar convex body with nonempty interior,
+\[
+                         P^2 A\le108 I .
+\]
+Equality holds exactly for equilateral triangles.
+\end{theorem}
+
+\subsection{The area and perimeter problems}
+The distinction between the two constraints already appears for a disk.
+Kornhauser and Stakgold \cite{KS} conjectured that the disk maximizes
+$\mu_1$ among simply connected plane domains of given area.
+Szeg\H{o} \cite{Szego} proved the conjecture, and Weinberger
+\cite{Weinberger} proved the ball inequality at fixed volume in all
+dimensions. In the plane their inequality reads
+\[
+ A\mu_1\le \pi (j'_{1,1})^2,
+\]
+where $j'_{1,1}$ is the first positive zero of the derivative of the
+Bessel function $J_1$. For the disk, $P^2/A=4\pi$, so
+$P^2\mu_1=4\pi^2(j'_{1,1})^2<16\pi^2$. Indeed $J_1'(0)=1/2$ and
+the alternating series gives $2J_1'(2)<1-3/2+5/12<0$.
+
+For triangles with sides $a,b,c$, Laugesen and Siudeja
+\cite[Theorem~3.1]{LS} proved
+\[
+ (a^2+b^2+c^2)\mu_1\le16\pi^2/3 .
+\]
+Since $(a+b+c)^2\le3(a^2+b^2+c^2)$, this proves
+Theorem~\ref{thm:main} for triangles. Dai and Sun
+\cite[Theorem~1.1]{DS} obtain the same sharp perimeter bound for
+the harmonic mean of the first two positive eigenvalues on triangles.
+
+For parallelograms with sides $a\ge b$ and smaller angle $\alpha$,
+Raiko \cite[Theorem~2]{Raiko} proved $P^2\mu_1\le16\pi^2$ when
+$b/a\le2\sin\alpha-1$. L\'ena and Rohleder \cite[Theorem~3.7]{LR}
+proved Theorem~\ref{thm:main} for all parallelograms.
+In both papers $\mu_2$ denotes the first positive eigenvalue.
+
+At fixed area, Endo and Osting \cite[Theorem~1.1]{EO} prove
+that the square uniquely maximizes $\mu_1$ among convex quadrilaterals. For
+simple polygons with at most $N$ sides, Luo and Xie
+\cite[Theorem~1.1]{LX} give the regular $N$-gon as the unique
+maximizer, up to congruence. Passing to $P^2\mu_1=(P^2/A)(A\mu_1)$
+introduces the factor $P^2/A$, unbounded even on rectangles.
+
+For general convex domains, Henrot, Lemenant and Lucardesi
+\cite[Lemma~1.3 and Corollary~1.4]{HLL} proved
+$\mu_1\le\pi^2 w^2/A^2$ for the minimum width $w$. This gives
+$P^2\mu_1\le16\pi^2$ whenever $Pw\le4A$. They also proved
+Theorem~\ref{thm:main} for domains with at least two axes of symmetry
+\cite[Theorem~1.2]{HLL}. Their width argument also gives the
+inequality for centrally symmetric convex domains
+\cite[Remark~4.5]{HLL}.
+
+Bogosel, Henrot and Michetti
+\cite[Theorem~2.6 and Figure~3]{BHM} proved existence of maximizers
+at fixed perimeter for higher eigenvalues as well. Their numerical
+optimization for the first positive eigenvalue yielded a square.
+
+\subsection{P\'olya's moment problem}
+The product and the sum of the principal moments play different
+roles in the perimeter problem. In 1955 P\'olya \cite[pp.~114--115]{Polya55} discussed
+Blaschke's bound $4I_1I_2\le A^4/27$, where $I_1,I_2$ are the
+principal moments about the centroid. Equality holds for every
+triangle. This affine-invariant bound will control the area of a
+polygon in Section~\ref{sec:polya}. For the sum $I=I_1+I_2$, Theorem~\ref{thm:polya} singles
+out the equilateral triangle.
+
+In his Budapest paper P\'olya \cite[pp.~233--234, 237]{Polya}
+gave the sharp lower bound $48<AP^2/I$, approached by increasingly
+long rectangles. The disk gives $8\pi^2$. He reported the upper bound
+$192$ and conjectured the sharp upper bound $108$ attained by the
+equilateral triangle. Gastaldello, Henrot and Lucardesi
+\cite[Theorem~5.1]{HGL} proved that the maximum is $96$ under the
+additional requirement of two perpendicular axes of symmetry. In that
+class the maximizers are exactly the rhombi. Henrot's report on the
+AIM workshop on symmetry breaking \cite[p.~5]{AIM} records the
+reduction to polygons and the triangular case.
+
+We prove Theorem~\ref{thm:polya} by varying all vertices at once.
+We choose their velocities to turn through the same angle at every
+vertex. Averaging the second variation over rotations excludes any
+maximizing polygon with five or more vertices. A weighted estimate for
+the four sides excludes quadrilaterals. A local variation of the
+boundary settles equality for arbitrary convex bodies.
+
+\subsection{From moments to trial functions}
+Normalize $P=4\pi$ and $b=0$. To prove Theorem~\ref{thm:main} we
+must identify all domains with $\mu_1\ge1$. We first bound $T$ from
+both sides.
+By Theorem~\ref{thm:polya}, $T\ge4\pi^2/27$. If $\mu_1\ge1$,
+applying the strengthened Poincar\'e inequality \eqref{eq:scalar}
+of Section~\ref{sec:scalar} to $|x|^2-T$ gives
+\begin{equation}\label{eq:short}
+ M_4+T^2\le4T,\qquad M_4=A^{-1}\int_\Omega |x|^4\dd x .
+\end{equation}
+If $\rho(\theta)$ denotes the radial distance from the centroid,
+then $2A=\int\rho^2$, $4AT=\int\rho^4$ and $6AM_4=\int\rho^6$,
+with the integrals over $[0,2\pi]$. Hence $3M_4\ge4T^2$ by
+Cauchy--Schwarz, so $T\le12/7$.
+In fact $\mu_1T\le12/7$ by the same argument at scale $\mu_1=1$.
+Together with Theorem~\ref{thm:polya} this proves
+$P^2\mu_1\le1296/7$ analytically.
+
+To reach $16\pi^2$ we use the geometry of the two maximizers.
+Rays from the centroid to the vertices and side midpoints divide
+each into congruent right triangles. For a general candidate,
+two integral inequalities for quartic polynomials in $|x|^2$
+allow us to select three or four high points of the support function
+alternating with low points.
+The corresponding contact rays divide the domain into six or eight
+sectors.
+If a low point and a high point have radii $m$ and $M$, their
+angular separation is at least $\arccos(m/M)$ by the supporting line
+at the low point. We call the difference the \emph{excess}. When it
+vanishes the two contacts lie on the same supporting line.
+
+For a vector field $U\in H^1(\Omega;\R^2)$, the condition $\mu_1\ge1$
+implies
+\[
+ J_\Omega(U):=\int_\Omega(|U|^2-|\nabla U|^2)
+             -\frac1A\left|\int_\Omega U\right|^2\le0
+\]
+by testing each component after subtracting its mean.
+Except for the two maximizers, we construct a field with
+$J_\Omega(U)>0$ by matching trial functions across the common rays.
+
+\paragraph*{Organization.}
+Section~\ref{sec:polya} proves Theorem~\ref{thm:polya} independently.
+Sections~\ref{sec:pressure} and~\ref{sec:geometric-reduction} pass
+from moments to bounds on the number and angles of the sectors.
+In Section~\ref{sec:models} we transport eigenfunctions of the square
+and the equilateral triangle. This treats all eight-sector cases and
+the six-sector case when every sector has small excess.
+Sections~\ref{sec:sixmiddle} and~\ref{sec:ranges} use cubic fields for
+the remaining six-sector case and finish the proof of
+Theorem~\ref{thm:main}. Appendices~\ref{app:geometry},
+\ref{app:models} and~\ref{app:cubic} give the interval bounds for
+the support function, the transported fields and the cubic fields,
+respectively.
+
+\paragraph*{Conventions and notation.}
+We write $X$ for a uniform point of $K$ and use $P=4\pi$, $\E X=0$
+outside Section~\ref{sec:polya} unless otherwise specified.
+We identify $(x,y)$ with $x+iy$, so $u\cdot v=\Re(\bar u v)$
+and $u\times v=\Im(\bar u v)$. All decimal bounds are rational.
+The verification programs are in \path{certificate/}.
+
+\section{The polar moment about the centroid}\label{sec:polya}
+A triangle satisfies $36T=\sum_{j=1}^3\ell_j^2$, where $\ell_j$
+are its side lengths. Indeed, the uniform barycentric coordinates have
+second moments $1/6$ and mixed moments $1/12$. Thus $P^2\le108T$ by
+Cauchy--Schwarz, with equality precisely when the three lengths agree.
+
+For each $N\ge3$ we maximize $P^2/T$ over convex polygons
+with at most $N$ vertices. Polygonal approximation then gives the inequality
+for every convex body. Equality will require a separate local argument.
+
+\subsection{Projections and compactness}
+With the centroid at zero and $|e|=1$, let $[c-a,c+a]$ be the range
+of $Z=X\cdot e$ on $K$. We need the projection bounds
+\begin{equation}\label{eq:tents}
+       \frac{a^2+3c^2}{6}\le \E Z^2\le\frac{(a+c)^2}{2}.
+\end{equation}
+The density of $Z$ is concave, since it is proportional to
+section length. It is a mixture of triangular densities with the same
+base and apex $c+q$, $|q|\le a$. Indeed, for a piecewise linear
+density, assign each interior knot weight $(a^2-q^2)/2$ times the
+drop in slope, and each endpoint weight $a$ times the density there.
+The mixture has the correct slope jumps and endpoint values.
+Normalized linear interpolation and weak compactness of the mixing
+measures give the general case.
+For each triangular density the first two moments of $Z-c$ are $q/3$
+and $(a^2+q^2)/6$. Thus $\E q=-3c$ and
+$6\E Z^2=a^2+3c^2+\Var q$. Using $\E q^2\le a^2$ gives
+$\E Z^2\le a^2/3-c^2$, which is at most $(a+c)^2/2$
+since the difference is $(a+3c)^2/6$.
+
+Normalize $P=1$, $b=0$. Boundedness of the vertices gives a
+convergent subsequence of any maximizing sequence. By Cauchy's width formula $P$ is the integral of the width over
+$[0,\pi]$. Widths converge uniformly, and a segment of length $L$
+would give $1=\int_0^\pi L|\cos\theta|\dd\theta=2L$. Projecting
+along the segment gives
+$\liminf T\ge1/96$ by \eqref{eq:tents}. This contradicts the
+equilateral value $1/T=108$. The limit has interior, so continuity
+of the area moments gives a maximizer. Its $n$ extreme vertices admit
+arbitrary small displacements, since we may rescale afterwards.
+
+\subsection{Area and moment bounds at a maximizer}
+The second variation contains $1/T$ and $1/A$. We bound both using
+the stationarity of the quotient under linear maps.
+
+Write $\tau$ for the unit tangent, $ds$ for arclength and
+$C=\E XX^{\mathsf T}$. Differentiation of $P^2/T$ under every
+linear map $\mathrm{Id}+tB$ gives
+\begin{equation}\label{eq:station}
+ \frac{C}{T}=\int_{\partial K}\tau\tau^{\mathsf T}\dd s,\qquad
+ \sqrt{\det C}=\frac T2\sqrt{1-\eta^2},\qquad
+ \eta=\left|\int_{\partial K}\tau^2\dd s\right|.
+\end{equation}
+Indeed $P'=\int\tau\cdot B\tau\dd s$ and $T'=2\tr(BC)$.
+The matrix on the right has trace $1$ and eigenvalue difference
+$\eta$, where $\tau^2$ denotes the complex square.
+
+For $e=e^{i\theta}$ the half-width is
+$a(\theta)=\frac14\int|\tau\cdot e|\dd s$ by total variation
+of the projection on the boundary. The Fourier coefficients at $0$
+and $\pm2$ have moduli $1/(2\pi)$ and $\eta/(6\pi)$, by integrating
+$|\cos\theta|$. Averaging \eqref{eq:tents} and using Parseval gives
+\begin{equation}\label{eq:avg}
+ 3T\ge\frac1{2\pi}\int_0^{2\pi}a(\theta)^2\dd\theta
+ \ge\frac{1+2\eta^2/9}{4\pi^2}.
+\end{equation}
+In particular $1/T\le12\pi^2$, and $1/T\ge108$ implies
+$\eta^2\le(\pi^2-9)/2<.66^2$.
+
+Since $I_1I_2=A^2\det C$, Blaschke's bound
+\cite[pp.~114--115]{Polya55} reads $A\ge6\sqrt3\sqrt{\det C}$.
+For polygons one can see this directly by a vertex motion as in
+\cite[pp.~90--91]{CCG}. With at least four vertices, slide a
+vertex parallel to the line joining its two neighbors, keeping the
+polygon convex. The triangle cut off by this line has constant area,
+and the remainder stays fixed. The lines through the next edges at the
+two neighbors bound the motion on both sides. At either endpoint at
+least one vertex ceases to be extreme. In coordinates with horizontal
+motion we may couple the uniform points as $(X_1+t\xi,X_2)$, by
+holding barycentric coordinates fixed in the moving triangle.
+The coefficient of $t^2$ in the covariance determinant is
+$\Var(\xi)\Var(X_2)-\operatorname{Cov}(\xi,X_2)^2\ge0$.
+Thus one endpoint does not decrease the determinant. Iteration
+reduces the claim to a triangle, where it is an equality by affine
+invariance. Indeed, on the unit coordinate triangle $A=1/2$ and
+$C=\frac1{36}\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$,
+so $\det C=1/432$.
+Consequently \eqref{eq:station} and \eqref{eq:avg} give
+\begin{equation}\label{eq:area}
+ A\ge\frac{\sqrt3}{4\pi^2}(1+2\eta^2/9)\sqrt{1-\eta^2}>.036 .
+\end{equation}
+Here $(1+2u/9)\sqrt{1-u}$ decreases for $0\le u<1$.
+We used $u=\eta^2<.66^2$ and $\pi<3.1416$.
+
+\subsection{Rotating displacements of the vertices}
+We move neighboring vertices in nearly opposite directions and
+average over all rotations of the velocities. The resulting perimeter
+term grows at least quadratically with the number of vertices.
+
+\paragraph{First and second variations.}
+Index the vertices $v_j$ counterclockwise modulo $n$. On edge $j$ from
+$v_j$ to $v_{j+1}$ write $\ell_j,\tau_j,n_j=-i\tau_j,h_j$ for length,
+unit tangent, outer normal and support height. Let
+$\beta_j$ be the turn from $\tau_{j-1}$ to $\tau_j$ at $v_j$
+and put $t_j=\tan(\beta_j/2)$.
+Under the motion $v_j(t)=v_j+tV_j$, let
+$J(t)=\int_{K(t)}(|x|^2-T)\dd x$, with $T$ fixed at $t=0$.
+By maximality, $TP(t)^2A(t)-I(t)\le0$, with equality at zero.
+We have
+\[
+ TP(t)^2A(t)-I(t)=TA(t)(P(t)^2-1)-J(t)+A(t)|b(t)|^2.
+\]
+Since $b(0)=0$, the last term has zero first derivative and nonnegative second
+derivative at zero. With $H=2AT$ we obtain
+\begin{equation}\label{eq:second}
+ J'=HP',\qquad
+ 0\ge P''+(P')^2+2P'A'/A-J''/H .
+\end{equation}
+On edge $j$ set $x_j(u)=(1-u)v_j+uv_{j+1}$ and interpolate
+$V_j(u)$ in the same way. With $f(x)=|x|^2-T$ we have
+\[
+ J'=\sum_j\ell_j\int_0^1 f(x_j(u))V_j(u)\cdot n_j\dd u,\qquad
+ P'=\sum_j t_j(n_{j-1}+n_j)\cdot V_j .
+\]
+Here $\tau_{j-1}-\tau_j=t_j(n_{j-1}+n_j)$. We can prescribe the
+two normal components of $V_j$ independently since $0<\beta_j<\pi$.
+Equating coefficients of $V_j\cdot n_j$ and $V_{j+1}\cdot n_j$
+in \eqref{eq:second} gives
+\[
+ \ell_j\int_0^1(1-u)f(x_j(u))\dd u=Ht_j,\qquad
+ \ell_j\int_0^1 u f(x_j(u))\dd u=Ht_{j+1}.
+\]
+Adding, we obtain
+\begin{equation}\label{eq:edge}
+ \int_0^1 f(x_j(u))\dd u=H(t_j+t_{j+1})/\ell_j.
+\end{equation}
+
+\paragraph{Averaging the variations.}
+Take $V_j=e^{i(\theta+j\delta)}$, where $n\delta\in2\pi\mathbb Z$,
+and average over $\theta$. Put
+\[
+ S=\sum_j e^{ij\delta}\bar\tau_j,\quad
+ L=\sum_j\ell_j e^{ij\delta}\bar\tau_j,\quad
+ U=\sum_j\ell_j^{-1},\quad W=\sum_j(t_j+t_{j+1})/\ell_j .
+\]
+Writing $z=e^{i\delta}$, we have
+$P'=\Re(e^{i\theta}(z-1)S)$,
+$A'=\Re(ie^{i\theta}(1+z)L/2)$, and
+$P''=\sum_j ((V_{j+1}-V_j)\cdot n_j)^2/\ell_j$.
+Differentiating $J'$ gives
+\[
+ J''=\sum_j\int_0^1\left[
+  2\ell_j(x_j(u)\cdot V_j(u))(V_j(u)\cdot n_j)
+  +f(x_j(u)) V_j(u)\times(V_{j+1}-V_j)\right]\dd u .
+\]
+Since the average of $V_j(u)V_j(u)^{\mathsf T}$ is
+$\frac12|1-u+uz|^2\mathrm{Id}$, the first summand averages to
+$h_j\ell_j|1-u+uz|^2$, and the cross product in the second is
+$\sin\delta$. By $\sum h_j\ell_j=2A$ and \eqref{eq:edge}, the average
+of $J''$ is $2A(2+\cos\delta)/3+H W\sin\delta$.
+For the mixed term we use
+$\langle\Re(e^{i\theta}a)\Re(e^{i\theta}b)\rangle_\theta
+=\frac12\Re(a\bar b)$ and $(z-1)(1+\bar z)=2i\sin\delta$.
+Thus \eqref{eq:second} yields
+\begin{equation}\label{eq:mode}
+ 0\ge(1-\cos\delta)(U+|S|^2)-\frac{2+\cos\delta}{3T}
+          -W\sin\delta+\frac{\sin\delta}{A}\Re(S\bar L).
+\end{equation}
+
+\paragraph{Six or more vertices.}
+Choose $\delta=-2\pi\lfloor n/2\rfloor/n$ and put
+$c=-\cos\delta$, $s=-\sin\delta$. Then $s\ge0$ and
+$c\ge\cos(\pi/7)>.90$. Since $U\ge n^2$, $|L|\le1$ and $W\ge0$,
+we can complete the square in $|S|$ in \eqref{eq:mode}. Using
+$s^2/(1+c)=1-c$, \eqref{eq:avg} and \eqref{eq:area}, we obtain
+\[
+ 0\ge (1+c)n^2-4\pi^2(2-c)-\frac{1-c}{4A^2}
+ >1.9\cdot36-4(22/7)^2(1.1)-\frac{.1}{4(.036)^2}>0 .
+\]
+
+\paragraph{Five vertices.}
+Here $\delta=-4\pi/5$, $c=\cos(\pi/5)$ and $s=\sin(\pi/5)$.
+We retain $sW$ in \eqref{eq:mode} and estimate $L$ relative to $S/5$.
+
+For $0<x<\pi/2$,
+\[
+ \tan x\ge \frac{x}{1-x^2/3}\ge \frac32x^2 .
+\]
+Indeed the derivative of $\arctan(x/(1-x^2/3))$ is at most one,
+and $x(1-x^2/3)\le2/3$. Since $\sum_j\beta_j/2=\pi$, Cauchy--Schwarz and
+$\sqrt{a+b}\ge(\sqrt a+\sqrt b)/\sqrt2$ give
+\begin{equation}\label{eq:W}
+ W\ge\left(\sum_j\sqrt{t_j+t_{j+1}}\right)^2
+ \ge2\left(\sum_j\sqrt{t_j}\right)^2\ge3\pi^2 .
+\end{equation}
+
+We next bound $|S|=|\sum_j\tau_j e^{4\pi ij/5}|$ by $\sqrt5$.
+After a rotation we may bound the real part by maximizing over all
+cyclically ordered directions, allowing ties and dropping the closing
+condition $\sum_j\ell_j\tau_j=0$. Group consecutive equal directions into
+blocks around the cycle. One block gives zero. Otherwise each block
+can rotate independently through small angles, so its contribution
+at a maximum is positive real. A geometric sum gives moduli
+$1,(\sqrt5-1)/2,(\sqrt5-1)/2,1$ for sizes $1,2,3,4$.
+
+Two blocks give at most $2$, and sizes $1,2,2$ give $\sqrt5$.
+For sizes $1,1,3$ we may start with the two singletons and remove
+the common phase. With $\zeta=e^{4\pi i/5}$, the sums of their
+phase factors and that of the last block are $1,\zeta,-1-\zeta$.
+To give positive real contributions the directions must therefore be
+$0,6\pi/5,3\pi/5$ modulo $2\pi$, in violation of cyclic order.
+Four or five blocks contain three consecutive singletons, requiring
+two successive turns of $6\pi/5$.
+By Cauchy--Schwarz and $\sum\ell_j=1$,
+\[
+ |L-S/5|^2\le\sum_j\frac{(\ell_j-1/5)^2}{\ell_j}
+ =U/25-1=:y^2,\qquad y\ge0.
+\]
+Thus $\Re(S\bar L)\le |S|^2/5+y|S|$. Completing the square in
+$y$ and using \eqref{eq:W}, we bound the right side of
+\eqref{eq:mode} from below by
+\[
+ 25(1+c)-4\pi^2(2-c)+3s\pi^2+
+ |S|^2\left(1+c-\frac{s}{5A}-\frac{s^2}{100(1+c)A^2}\right).
+\]
+Using $c=(1+\sqrt5)/4>.809$, $.587<s<.588$, $3.14<\pi<22/7$
+and \eqref{eq:area}, this exceeds
+\[
+ 25(1.809)-4(22/7)^2(1.191)+3(.587)(3.14)^2
+ +5\left(1.809-\frac{.588}{5(.036)}
+ -\frac{.588^2}{100(1.809)(.036)^2}\right)>.86.
+\]
+This excludes the last possible $n\ge5$.
+
+\subsection{Quadrilaterals and the equality case}
+For a genuine quadrilateral, take the diagonal intersection as origin.
+Write its vertices as $(\sigma+a)e$ and $(\tau+b)f$ for
+$\sigma,\tau=\pm1$, where $|a|,|b|<1$ and $e,f$ are half-diagonals.
+The four triangles at the intersection have area fractions
+$(1+\sigma a)(1+\tau b)/4$. Thus $\sigma,\tau$ are independent
+signs of means $a,b$. Independently of the signs let $(U,V)$ be
+uniform on the unit coordinate triangle. A uniform point has the
+law of $U(\sigma+a)e+V(\tau+b)f$. Its mean is
+$2(ae+bf)/3$ and its second moment is
+\[
+ \frac{(1+3a^2)|e|^2+(1+3b^2)|f|^2+4ab\,e\cdot f}{6}.
+\]
+Subtracting the squared mean gives
+\[
+ 18T=(3+a^2)|e|^2+(3+b^2)|f|^2-4ab\,e\cdot f .
+\]
+Weight each side in proportion to the area outside the opposite
+triangle, so
+$12w_{\sigma\tau}=4-(1-\sigma a)(1-\tau b)$.
+The weights are positive and sum to one. By Cauchy--Schwarz,
+$P^2\le\sum|(\sigma+a)e-(\tau+b)f|^2/w_{\sigma\tau}$.
+Write $U_0=(1-a^2)(1-b^2)$ and $D_0=\prod(12w_{\sigma\tau})$.
+Subtracting this sum from $108T$ gives the quadratic form in $e,f$
+with matrix
+\[
+ \frac{6U_0}{D_0}
+ \begin{pmatrix}
+ (3+a^2)(8+U_0)&2ab(16-U_0)\\
+ 2ab(16-U_0)&(3+b^2)(8+U_0)
+ \end{pmatrix}.
+\]
+The first diagonal entry is positive and the determinant is
+$108U_0^2(4-U_0)/D_0>0$.
+Thus $P^2<108T$ for every genuine quadrilateral. For every $N$ the maximizer is therefore an equilateral triangle.
+The inequality extends to convex bodies by polygonal approximation
+and continuity of perimeter and area moments.
+
+\paragraph{Excluding a nonpolygonal maximizer.}
+To settle equality, suppose a nonpolygonal body attains it. Normalize $P=1$ and
+$b=0$. Locally the boundary is a Lipschitz concave upper graph $g$
+in suitable rotated coordinates. In some such chart the measure
+$\gamma=-g''$ has infinitely many support points accumulating in
+the interior. Otherwise a finite subcover by smaller charts would
+give a polygon. In an arbitrarily short interval $J$ about an
+accumulation point choose four disjoint compact sets of positive
+$\gamma$-measure. A nonzero linear combination $\omega$ of their
+restrictions annihilates $1,x,x^2$. Thus
+$v(x)=\int(x-s)_+\dd\omega(s)$ is nonzero, Lipschitz, supported
+compactly in $J$. Indeed $v''=\omega$, and the two vanishing moments
+of orders zero and one give $v=v'=0$ outside the convex hull of
+$\operatorname{supp}\omega$.
+Since $|\omega|\le C_0\gamma$, both signs of a small perturbation
+$g+tv$ preserve concavity. The graph is unchanged near the endpoints
+and stays above the opposite boundary, so the body remains convex.
+
+In fact $\int_Jv=\frac12\int_J(\sup J-s)^2\dd\omega(s)=0$,
+so area stays fixed. The chart can be chosen in a fixed compact
+subinterval of the projection on which the two boundary graphs are
+separated. In \eqref{eq:second} the varying parts of $P(t)$ and
+$J(t)$ are the integrals over $J$ of $\sqrt{1+(g'+tv')^2}$ and
+$\int_g^{g+tv}(x^2+y^2-T)\dd y$, respectively, up to constants.
+Thus $HP''\le J''$. Using $|v(x)|^2\le |J|\int_J(v')^2$ gives
+\[
+ 2AT\int_J\frac{(v')^2}{(1+(g')^2)^{3/2}}\dd x
+       \le\int_J2g v^2\dd x
+       \le2\|g\|_\infty |J|^2\int_J(v')^2\dd x .
+\]
+After division by $\int_J(v')^2>0$, the left side stays bounded
+away from zero as $|J|\to0$ because $g$ is Lipschitz.
+This proves Theorem~\ref{thm:polya}.
+
+\section{From the eigenvalue to radial moments}\label{sec:pressure}
+We return to $P=4\pi$, $b=0$ and assume $\mu_1\ge1$.
+We will bound the radius of $K$ and derive two inequalities
+of the form $\int_K F(|x|^2)\dd x\le0$.
+
+\subsection{A strengthened Poincar\'e inequality}\label{sec:scalar}
+We need an estimate for the variance of $|X|^2$ that retains a term
+involving its mean. For a real function $w$ smooth near $K$ with
+$\E w=0$ and $\E\nabla w=0$, we claim
+\begin{equation}\label{eq:scalar}
+ \E|\nabla w|^2\ge\mu_1
+ \left(\E w^2+\tfrac12(\E[X\cdot\nabla w])^2\right).
+\end{equation}
+We adapt the Neumann problem argument of Klartag
+\cite[Section~2, Lemmas~1 and~2]{Klartag} and Barthe and Klartag
+\cite[Proposition~10]{BK}. Adding a multiple of $X$ to the gradient
+of the solution yields the second term in \eqref{eq:scalar}.
+
+\paragraph{A Hessian estimate.}
+On a smooth bounded convex domain $D$ near $K$ set
+$c_D=|D|^{-1}\int_D w$. By the smooth Neumann solvability theorem
+there is a smooth solution of
+\[
+ \Delta u=w-c_D,\quad \partial_n u=0,\quad \int_D u=0,
+\]
+since the right side has integral zero. We use the planar case of
+Reilly's identity \cite[Theorem~1]{Reilly},
+\begin{equation}\label{eq:mink}
+ \int_D\big((\Delta u)^2-|D^2u|^2\big)
+       =\int_{\partial D}\kappa|\partial_\tau u|^2\dd s\ge0 .
+\end{equation}
+Indeed the integrand on the left is the divergence of
+$(\Delta u)\nabla u-D^2u\,\nabla u$. With $n$ the outer normal and
+$\tau$ the unit tangent, $\partial_\tau n=\kappa\tau$, $\kappa\ge0$.
+Differentiating $\partial_n u=0$ along the boundary gives
+$D^2u(\tau,n)=-\kappa\partial_\tau u$, proving \eqref{eq:mink}.
+
+\paragraph{Passage to the original domain.}
+Take smooth convex outer approximations $D_j$ of $K$. For example,
+let $\eta_\epsilon$ be a smooth probability mollifier supported in
+the ball of radius $\epsilon=1/j$. With $R=\max_{x\in K}|x|$, take
+\[
+ D_j=\{x:(\operatorname{dist}(\cdot,K)*\eta_\epsilon)(x)
+                     +\epsilon |x|^2<\epsilon(2+R^2)\}.
+\]
+The defining function is strictly convex and the level lies above its
+minimum, so the boundary is smooth. The distance is $1$-Lipschitz,
+hence $K\subset D_j\subset\{x:\operatorname{dist}(x,K)<\epsilon(3+R^2)\}$.
+We use only sufficiently large $j$.
+
+The corresponding solutions $u_j$ have uniformly bounded gradient in
+$L^2(D_j)$. In fact for any mean-zero smooth $u$ on a convex $D$,
+\[
+ \int_D u^2=\frac1{2|D|}\iint_{D^2}|u(x)-u(y)|^2\dd x\dd y
+ \le \operatorname{diam}(D)^2\int_D|\nabla u|^2 .
+\]
+To see the inequality, integrate the gradient on $(1-s)x+sy$ and
+use Cauchy--Schwarz in $s$. Change variables in $x$ for $s\le1/2$
+and in $y$ otherwise. The Jacobian factors integrate to
+$\int_0^1\max(s,1-s)^{-2}\dd s=2$. Testing the equation with $u_j$
+now gives $\|\nabla u_j\|_2\le\operatorname{diam}(D_j)\|w-c_{D_j}\|_2$.
+
+Put $Q=\E w^2$ and $B=\E[X\cdot\nabla w]$, taking expectations on
+$\Omega$. Integration by parts on $D_j$ gives
+$\int_{D_j}\nabla w\cdot\nabla u_j=-\int_{D_j}(w-c_{D_j})^2$.
+The integral on the left over $D_j\setminus\Omega$ is
+$O(|D_j\setminus\Omega|^{1/2})$ by the gradient bound. Since $c_{D_j}\to0$,
+\[
+ \E[\nabla w\cdot\nabla u_j]\to-Q,\qquad
+ \E\Delta u_j=-c_{D_j}\to0,\qquad
+ \limsup_j\E|D^2u_j|^2\le Q
+\]
+by \eqref{eq:mink}. For $t\in\R$ let $G_j=\nabla u_j+tX$. Since
+$\E\nabla w=0$, Cauchy--Schwarz and the Poincar\'e inequality on
+$\Omega$ applied to each component give
+\[
+ \big(\E[\nabla w\cdot G_j]\big)^2
+ \le\E|\nabla w|^2\,\E|G_j-\E G_j|^2
+ \le\frac{\E|\nabla w|^2}{\mu_1}
+       \E\big[|D^2u_j|^2+2t\Delta u_j+2t^2\big].
+\]
+Thus $(-Q+tB)^2\le\mu_1^{-1}\E|\nabla w|^2(Q+2t^2)$.
+Taking $t=-B/2$ and cancelling $Q+B^2/2$ proves \eqref{eq:scalar}
+when this factor is positive. The zero case is immediate.
+Taking $w=|X|^2-T$ gives
+$4T\ge M_4-T^2+\frac12(2T)^2=M_4+T^2$. This is
+\eqref{eq:short}. In particular,
+\begin{equation}\label{eq:m4short}
+                   M_4\le4T-T^2=4-(T-2)^2\le4 .
+\end{equation}
+
+\subsection{A moment bound about an arbitrary point}
+Since $\E|X-p|^2=T+|p|^2$, a moment bound uniform in $p\in K$
+controls the radius of $K$. We prove
+\begin{equation}\label{eq:point}
+                  \mu_1\E|X-p|^2<187/25 .
+\end{equation}
+
+Let $\rho(\theta)$ be the radial distance from $p$, zero on empty
+rays, and let $d\nu=\rho^2\dd\theta/(2A)$. Polar integration gives
+$X=p+\sqrt S\,\rho e^{i\theta}$ in law, with $\theta\sim\nu$ and
+$S$ independently uniform on $[0,1]$. This also holds for
+$p\in\partial K$. We write $e_\theta=e^{i\theta}$.
+
+\paragraph{The diameter bound.}
+We use the planar diameter estimate in
+\cite[Theorem~1 and Remark~1]{Kroger}. To obtain the numerical
+constant, let $d_0$ be the diameter. At either endpoint take the
+function $J_0(kr)$ of distance from that point up to $r=d_0/2$
+and zero beyond, where $k=2j_{0,1}/d_0$ and $j_{0,1}$ is the
+first positive zero of the Bessel function $J_0$. For $f(r)=J_0(kr)$
+we have $(rf')'=-k^2rf\le0$ and hence $f'\le0$ on $[0,d_0/2]$.
+Along each nonempty ray up to
+$L=\min(\rho,d_0/2)$ the Bessel equation gives
+$\int_0^L r(f'^2-k^2f^2)\dd r=Lf(L)f'(L)\le0$.
+The two functions have disjoint positive sets and positive integrals,
+so a mean-zero linear combination gives $\mu_1d_0^2\le4j_{0,1}^2$.
+In the series for $J_0(481/200)$ the terms decrease in magnitude
+from index 1 on. Truncating after the positive term at index 8 gives
+the upper bound
+$\sum_{j=0}^8(-481^2/400^2)^j/(j!)^2<-.00009$.
+Thus $4j_{0,1}^2<4(481/200)^2<23.14$.
+
+\paragraph{A radial test.}
+If \eqref{eq:point} fails, we may scale to $\E|X-p|^2=7.48$ while
+retaining $\mu_1\ge1$. The diameter bound then gives
+$d_0^2<D_0:=23.14$. Put
+\[
+ t=\rho^2/D_0\le1,\qquad Y=|X-p|^2/D_0=St,\qquad
+ a=\E_\nu t=14.96/D_0.
+\]
+We seek $f$ with $\Var f(Y)>\E|\nabla f(Y)|^2$. Take
+\[
+ f(y)=-y+1.2765y^2-.019701y^3-1.224313y^4+.69154y^5 .
+\]
+For $\langle g\rangle(t)=\int_0^1g(st)\dd s$ we have
+$\E g(Y)=\E_\nu\langle g\rangle(t)$. Since $\E_\nu(t-a)=0$,
+we can add multiples of $t-a$ before averaging. Define
+\[
+ H(t)=\left\langle f^2-4y(f')^2/D_0\right\rangle(t)
+       -\big(\langle f\rangle(t)+.108987(t-a)\big)^2-.046191(t-a).
+\]
+Jensen's inequality and $|\nabla f(Y)|^2=4Y f'(Y)^2/D_0$ give
+\[
+ \Var f(Y)-\E|\nabla f(Y)|^2\ge\E_\nu H(t).
+\]
+It suffices to check $H>0$ on $[0,1]$. For this rational calculation,
+$\langle y^j\rangle=t^j/(j+1)$. On each interval $[u,v]$ in the
+table expand $H(u+(v-u)x)=\sum_{j=0}^{10}c_jx^j$.
+The entries are the integer parts of $10^6$ times the coefficients
+$\sum_{j=0}^i c_j\binom ij/\binom{10}j$ in the Bernstein basis
+$\binom{10}i x^i(1-x)^{10-i}$.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ [u,v]&0&1&2&3&4&5&6&7&8&9&10\\\hline
+ {}[0,.55]&24897&14573&7842&3882&1779&754&286&91&20&2&2\\
+ {}[.55,.82]&2&2&6&10&13&13&12&8&4&1&2\\
+ {}[.82,1]&2&2&3&7&12&19&27&34&38&31&2
+\end{array}
+\]
+All coefficients are positive and the basis functions are
+nonnegative with sum one. Thus $H>0$, contradicting $\mu_1\ge1$
+and proving \eqref{eq:point}.
+
+\subsection{Two radial polynomials}
+To sum over sectors we need inequalities linear in the area
+measure. We use the moment bounds to estimate the nonlinear terms.
+
+Return to $P=4\pi$, $b=0$ and take $p=0$ in the polar representation.
+Write $g=2\pi/(3\sqrt3)$, $\lambda=g^2$, $X_b=\rho e_\theta$,
+$q=|X_b|^2$ and $D=\max_{x\in K}|x|^2$.
+Then $\E_\nu X_b=0$, $\E_\nu q=2T$,
+$V=\Var_\nu q=3M_4-4T^2\ge0$.
+Theorem~\ref{thm:polya} and \eqref{eq:point}, together with
+\eqref{eq:short} and \eqref{eq:m4short}, yield
+\begin{equation}\label{eq:geometric-apriori}
+ 1.462<\lambda\le T\le12/7,\quad D+T<7.48,\quad
+ 2.84<M_4\le4,\quad 0\le V<3.46 .
+\end{equation}
+Let $C=\E XX^{\mathsf T}$ for the present domain. Testing with
+$X\cdot e$ for a unit vector $e$ gives
+$e^{\mathsf T}Ce\le1$. Since $\tr C=T$, both eigenvalues of $C$
+belong to $[T-1,1]$. For the support function $h(e)=\max_{x\in K}x\cdot e$,
+\eqref{eq:tents} gives $T-1\le\E(X\cdot e)^2\le h(e)^2/2$.
+Hence
+$\sqrt{2(T-1)}\le h(e)\le\sqrt D$. In particular,
+\begin{equation}\label{eq:support}
+ .79<h/g<2.03,\qquad .955<h<2.455 .
+\end{equation}
+
+Our test function is $f=|X|^2-d|X|^4$ up to an affine correction.
+We use $s$ as the point of tangency in $z^2\ge2sz-s^2$.
+For $(d,s)=(.025,1.336)$ or
+$(.028,1.3024)$ define
+\begin{equation}\label{eq:geometric-pressure}
+\begin{split}
+ F_{d,s}(y)={}&-s^2+2d^2(2.84)(4.12)-.000025(3.82)^2\\
+ &+(2s-4)y+(1+16d-6ds-2d^2\cdot6.96)y^2\\
+ &-(2d+16d^2)y^3+d^2 y^4 .
+\end{split}
+\end{equation}
+For both choices we have
+\begin{equation}\label{eq:sign}
+                      \E F_{d,s}(|X|^2)\le0 .
+\end{equation}
+Indeed, put $u=\E[X|X|^2]$, $v=\E[X|X|^4]$ and
+$p=\E\nabla f=-4du$. We apply \eqref{eq:scalar} to $w=f-\E f-p\cdot X$.
+Expanding gives
+\begin{align*}
+ 0\ge{}&(T-3dM_4)^2-2d^2M_4^2-4T+(1+16d)M_4\\
+       &-(2d+16d^2)\E |X|^6+d^2\E|X|^8
+            +p^{\mathsf T}(C+\mathrm{Id})p-2p\cdot(u-dv).
+\end{align*}
+Since $X=\sqrt S X_b$ in law, $\E_\nu X_b=0$ and
+$u=(2/5)\E_\nu[X_b q]$, $v=(2/7)\E_\nu[X_b q^2]$.
+Hence $v-(20T/7)u=(2/7)\E_\nu[X_b(q-2T)^2]$.
+Its norm is at most $(2/7)\sqrt D\,V$.
+Writing $e=v-(20T/7)u$, the last two terms in the expansion
+are bounded below by
+$8d(1+2d-20dT/7)|u|^2-8d^2u\cdot e$, since $C\succeq0$.
+Completing the square in $u$ gives the lower bound
+\[
+ -\frac{8d^3D}{49(1+2d-20dT/7)}V^2\ge-.000025(3.82)^2 ,
+\]
+where $T\le2$ and $D\le6.018$ suffice for the coefficient.
+Here we used $V<3.46<3.82$.
+Finally,
+\[
+ (T-3dM_4)^2\ge2s(T-3dM_4)-s^2,\qquad
+ M_4^2\le6.96M_4-2.84\cdot4.12
+\]
+by the tangent and secant inequalities for the square function,
+the latter on $[2.84,4.12]$.
+Substitution proves \eqref{eq:sign}.
+
+\section{Selecting the boundary contacts}\label{sec:geometric-reduction}
+We use \eqref{eq:sign} to select six or eight \emph{contacts},
+directions $e$ in which $h(e)=\rho(e)$.
+The selected contacts alternate between \emph{valleys} and
+\emph{peaks}. An \emph{arm} is the sector between consecutive
+contacts, oriented from valley to peak. For endpoint radii $m,M$
+we require $m\le h,\rho\le M$ throughout the arm, allowing intermediate
+oscillations.
+
+For an arm of angle $\omega$ the comparison triangle has hypotenuse
+$M$ and adjacent side $m$. Write $\ell$ for its opposite side and $t$
+for the angle at the origin. For a cycle of $n$ arms set
+\begin{equation}\label{eq:angles}
+ \ell=\sqrt{M^2-m^2},\quad t=\arccos(m/M),\quad
+ \delta=\omega-t,\qquad D_n=\sum_{j=0}^{n-1}\delta_j .
+\end{equation}
+The support line at the valley gives $M\cos\omega\le m$, hence
+$\delta\ge0$. If $\delta=0$, both endpoints lie on this line.
+Convexity then gives a straight half-side with $\rho=m\sec\theta$,
+where $\theta$ is measured from the valley. In the normalized square
+and equilateral triangle the data are
+\[
+\begin{array}{c|ccccc}
+ &n&m&M&t& D_n\\\hline
+ \text{square}&8&\pi/2&\pi/\sqrt2&\pi/4&0\\
+ \text{equilateral triangle}&6&g&2g&\pi/3&0
+\end{array}
+\]
+Figure~\ref{fig:arms} shows how the angle can increase while $m,M$
+stay fixed. We first count crossings of a range of support heights,
+then bound the sum $D_n=2\pi-\sum_j t_j$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.98,line cap=round,line join=round,font=\small]
+\foreach \offset/\d in {0/0,6/24}{
+\begin{scope}[xshift=\offset cm]
+\coordinate (O) at (0,0);
+\coordinate (L) at (2.4,0);
+\coordinate (H) at ({2.4*cos(\d)-2.4*sin(\d)},{2.4*sin(\d)+2.4*cos(\d)});
+\coordinate (T) at (\d:2.4);
+\fill[blue!12] (O)--(T)--(H)--cycle;
+\ifnum\d>0
+ \fill[orange!26] (O)--(L) arc[start angle=0,end angle=\d,radius=2.4]--cycle;
+ \draw[densely dashed,black!65] (O)--(T);
+ \draw[thick] (L) arc[start angle=0,end angle=\d,radius=2.4];
+ \draw (.81,0) arc[start angle=0,end angle=\d,radius=.81];
+ \node at (12:1.1) {$\delta$};
+\fi
+\draw[thick] (O)--(L) node[midway,below] {$m$};
+\draw[thick] (T)--(H) node[midway,right=3pt] {$\ell$} --(O) node[midway,above left=-1pt] {$M$};
+\draw (T)++({\d+180}:.18)--++({\d+90}:.18)--++(\d:.18);
+\draw (\d:.6) arc[start angle=\d,end angle={\d+45},radius=.6];
+\node at ({\d+22.5}:.87) {$t$};
+\foreach \p in {O,L,H} \fill (\p) circle (1.4pt);
+\node[below left] at (O) {$0$};
+\node[below right] at (L) {valley};
+\node[above] at (H) {peak};
+\end{scope}}
+\end{tikzpicture}
+\caption{A straight half-side and an arm with a circular arc of angle $\delta$.}
+\label{fig:arms}
+\end{figure}
+
+\subsection{Comparison with a single vertex}
+First let $K$ be a polygon with $0$ in its interior.
+We compare each monotone run of the support function with the run
+for a single vertex, adding perimeter and angle terms to control
+the sign of the comparison.
+For a polynomial $f$ let $G(y)=\frac12\int_0^y f(u)\dd u$ and let
+$I_f(m,M)$ be the integral of $f(|X|^2)$ over the triangle with
+vertices $0,m,m+i\ell$. For $p_0=P/(2\pi)$, $k\ge0$ and $c\in\R$ put
+\begin{equation}\label{eq:cost}
+ B(M,m)=I_f(m,M)-k\ell+(kp_0+c)t,\qquad
+ I_f=m\int_0^\ell\frac{G(m^2+y^2)}{m^2+y^2}\dd y .
+\end{equation}
+Indeed $X G(|X|^2)/|X|^2$ has divergence $f(|X|^2)$, and only
+the outer side of the triangle contributes to its flux.
+Throughout the comparison suppose that
+\begin{equation}\label{eq:speed}
+                G(x^2)-k(x-p_0)+c\ge0
+\end{equation}
+on the range of support heights.
+\begin{lemma}\label{lem:erase}
+The quantity $\int_K f(|X|^2)\dd X-k(P-2\pi p_0)+2\pi c$
+is a sum of contributions from the monotone runs of the support
+between successive extrema of $h$. Each run from height $m$ to $M$, or its
+reverse, contributes at least $B(M,m)$. On an interval of runs from
+its minimum $m$ to its maximum $M$ the same lower bound holds if
+$B(a,x)\ge0$ for every decrease from $a$ to $x$ in that interval,
+including decreases between nonconsecutive points.
+\end{lemma}
+\begin{proof}
+\textit{Contribution of one vertex.}
+Between consecutive edge normals a single vertex of radius $R$
+supports the polygon. Split at the stationary direction if present.
+An increasing piece from $x$ to $y$ contributes
+$B(R,x)-B(R,y)$, as does its reflection.
+Indeed its angle and integral of $h$ are differences of
+$\arccos(x/R)$ and $\sqrt{R^2-x^2}$ at the endpoints.
+The vertex has normal and tangential coordinates $(h,h')$.
+For the area term consider
+\[
+ H(h,h')=h\int_0^{h'}\frac{G(h^2+u^2)}{h^2+u^2}\dd u .
+\]
+At an edge normal $e^{i\theta}$, the one-sided derivatives
+$h'_-,h'_+$ are the tangential coordinates of the two endpoints
+in boundary order. Thus $h'_+-h'_-$ equals the edge length, and
+the jump of $H$ is precisely the flux across that edge.
+On an increasing piece $H=I_f(h,R)$, and on a decreasing piece
+$H=-I_f(h,R)$. By periodicity the total jump equals minus the sum
+of the changes on these pieces. This gives the asserted decomposition,
+since $\int_0^{2\pi}h\dd\theta=P$.
+
+\textit{Comparison on a monotone run.}
+Along an increasing run $h'$ jumps upwards at edge normals,
+so $R^2=h^2+(h')^2$ is nondecreasing. At the terminal maximum
+$h'=0$, hence $R\le M$. Since $\partial_R I_f(x,R)=
+xG(R^2)/(R\sqrt{R^2-x^2})$, we have
+\begin{equation}\label{eq:mixed}
+ \partial_R\partial_x B(R,x)=
+ \frac{R\{G(R^2)-k(x-p_0)+c\}}{(R^2-x^2)^{3/2}}\ge0
+\end{equation}
+by \eqref{eq:speed} at $R$ and $k(R-x)\ge0$.
+Here $\min h\le x<R\le M\le\max h$. Thus
+$B(R,x)-B(R,y)\ge B(M,x)-B(M,y)$, with endpoints by continuity.
+Summing gives the first lower bound.
+
+\textit{Removing an oscillation.}
+A single step needs no further comparison. Otherwise, in the
+alternating list of extrema choose an interior step of least
+absolute height change. If an end step is shortest its neighbor is
+no longer, since the two endpoints are the minimum and maximum
+of the entire interval. In one of the two
+orientations the three steps have form $x\to a\to y\to b$
+with $x\le y\le a\le b$. Integrating \eqref{eq:mixed} on
+$[a,b]\times[x,y]$ gives
+\[
+ B(a,x)+B(a,y)+B(b,y)\ \ge\ B(b,x)+2B(a,y).
+\]
+In the forward orientation $a\to y$ is a decrease.
+In reverse the original path goes from $b$ to $x$.
+It visits $a$ and then $y$ by continuity, since $b\ge a\ge y\ge x$. In either case $B(a,y)\ge0$, so we may delete both middle extrema. Each
+deletion leaves a subsequence of the original list. Iteration proves
+the claim.
+\end{proof}
+
+\subsection{Counting crossings of one band}
+In units of $g$ we have $p_0=\sqrt{108}/(2\pi)$ and $\widehat h=h/g$.
+Let $n_0$ be the largest even number of cyclically ordered directions
+alternating between $\widehat h\le1.535$ and $\widehat h\ge1.6085$.
+To bound $n_0$ we use $f(y)=\beta F_{d,s}(\lambda y)+\alpha(y-b_*)$
+in \eqref{eq:cost} with the parameters
+\begin{equation}\label{eq:rows}
+\begin{array}{c|rrrrrr}
+ &d&s&\alpha&\beta&k&c\\ \hline
+ A&.025&1.336&.9943&1.46054&13.8271&-1\\
+ B&.025&1.336&0&1.74722&14.3971&-1\\
+ C&.028&1.3024&0&1.66037&8.5058&1
+\end{array}
+\end{equation}
+We use A if $T/\lambda\le1.108$ and B otherwise.
+In A set $b_*=\min(1.108,7.48/\lambda-\max\widehat h^2)$,
+which bounds $T/\lambda$ from above by \eqref{eq:geometric-apriori}.
+In B, $\max\widehat h^2<7.48/\lambda-1.108<2.002^2$.
+Row C always applies.
+By \eqref{eq:sign}, the integral of $f(|X|^2)$ over the rescaled
+body is nonpositive. Thus the sum in Lemma~\ref{lem:erase} is at most
+$-2\pi$ in A or B and at most $2\pi$ in C.
+
+We use the following interval bounds for \eqref{eq:rows},
+verified in Appendix~\ref{app:run}.
+All rows satisfy \eqref{eq:speed}. In A and B, $B(M,m)>-\pi/2$
+and $B(M,m)\ge0$ unless $m<1.53499$ and $M>1.60851$.
+In C, $B(M,m)\ge0$ everywhere, with $B(M,m)>\pi/5$ for
+$m\le1.53501$ and $M\ge1.60849$. In checking A we use
+$1.108$ in \eqref{eq:speed}. After comparison at fixed $b_*$
+we may increase it to $1.108$ when $M\le2.002$, or to
+$7.48/\lambda-M^2$ when $M\ge2.002$. This lowers $B(M,m)$
+since the multiplier of $b_*$ is $-\alpha m\ell/2$.
+
+In A or B at least five runs must contribute negatively, since
+each contributes more than $-\pi/2$.
+Each crosses the band. Two successive traversals in the same direction
+require a return crossing between them. Thus the cyclic count is at
+least six. Ignore visits to the band interior and group consecutive visits
+to the same side. We choose a minimum in each low group and a
+maximum in each high group. Between successive choices
+the support stays between their heights, and in the low-to-high
+orientation there is no high visit followed by a low visit.
+By Lemma~\ref{lem:erase} with C, each interval contributes more
+than $\pi/5$. Thus $n_0\pi/5<2\pi$ and $n_0\in\{6,8\}$.
+
+For the interval checks we factor out the zero at $m=M$.
+With $r=m/M$, $y=\sqrt{1-r^2}$ and $f(q)=\sum f_jq^j$ we obtain
+\begin{equation}\label{eq:pure-support-cost}
+ \frac{B(M,m)}y=-kM+(kp_0+c)\frac{\arccos r}{y}
+ +\sum_j\frac{f_j r M^{2j+2}}{2j+2}
+                \int_0^1(r^2+(1-r^2)v^2)^j\dd v .
+\end{equation}
+At $r=1$ the quotient $\arccos r/y$ has limit one.
+
+\subsection{Reverse crossings and an additional peak}
+Returning to the original scale, we first obtain $n_0$ arms.
+We write $n$ for the current number of arms, which increases by two
+if we insert a peak.
+At a selected maximum the supporting point is radial since the support
+has zero derivative there. At a minimum the one-sided derivatives
+bracket zero, so the support face contains the radial foot.
+On the intervening arc $\rho\le h\le M$. As one follows the
+boundary, the normal angle is nondecreasing, filling in the normal
+cones at vertices. Thus each point on the arc has a supporting normal
+between the two marked normals. The support height in that direction
+is at least $m$, so $\rho\ge m$. At a regular point this is also a
+lower bound for the distance from zero to the tangent line. Thus each interval is an arm, and the endpoints satisfy
+\begin{equation}\label{eq:ordinary}
+ .955\le m\le1.857,\qquad 1.9449\le M\le2.455 .
+\end{equation}
+Write $F=F_{.025,1.336}$ and $B_k=I_F(m,M)+k(2t-\ell)$.
+Applying Lemma~\ref{lem:erase} with constant $-c$ gives
+\begin{equation}\label{eq:budget}
+                      \sum B_k+cD_n\le0
+\end{equation}
+whenever \eqref{eq:speed} holds with $-c$ and every decrease
+inside an arm has $B_k-ct\ge0$. Indeed $\sum(B_k-ct)$ is at most
+$\int_K F(|X|^2)\dd X-2\pi c\le -2\pi c$ by \eqref{eq:sign}.
+
+Larger $c$ in \eqref{eq:budget} gives a stronger restriction on $D_n$
+but requires greater control of decreases inside an arm. We use
+\[
+ \mathcal P_0=\{(7,.31),(8.5,.58)\},\qquad
+ \mathcal P_1=\{(7,.730),(8.5,.964),(8,.906)\}.
+\]
+Appendix~\ref{app:run} verifies \eqref{eq:speed} with $-c$
+for both lists, together with the following bounds on $B_k-ct$.
+For a decrease from $a$ to $x$, the first list gives nonnegative
+cost if $a\le1.946$ or $x\ge1.856$. This includes all decreases in
+the original arms since
+$1.535g>1.856$ and $1.9449<1.6085g<1.946$. The second list gives
+nonnegative cost in each of the three regions
+\[
+        a\le1.780,\qquad x\ge1.856,\qquad a\le1.946,\ x/a\ge.94 .
+\]
+Thus it applies if no arm contains a decrease satisfying
+\begin{equation}\label{eq:insert}
+              a\ge1.780,\quad x\le1.856,\quad x\le.94a .
+\end{equation}
+Indeed for $x<1.856$ a preceding height at least $1.946$ would
+give a reverse crossing of the original band.
+
+For eight arms we use $\mathcal P_0$. For six we seek to apply
+$\mathcal P_1$. If \eqref{eq:insert} occurs, choose an arm containing
+such a decrease, then the highest qualifying $a$ in that arm and
+the lowest following $x$. Since a high visit cannot precede a low one,
+\[
+ m\le x\le .94a<a<1.6085g\le M .
+\]
+Since $m<a$ and $x<M$, both selected points are interior to the
+arm. They are a local maximum and a local minimum, respectively,
+and hence radial contacts. The three new arms have endpoint pairs
+$(m,a),(x,a),(x,M)$, with the middle arm reversed.
+Every height before $x$ is at most $a$ and every height after $a$
+is at least $x$, by the two extremal choices. Thus each pair bounds
+its whole arm. Since $a<1.6085g$, the reversed arm has no reverse
+crossing, so $\mathcal P_0$ still applies.
+
+With the notation of \eqref{eq:angles}, the sum of the comparison
+angles increases by at least
+$2t(x,a)=2\arccos(x/a)$, since
+\[
+ t(m,a)-t(x,a)=\int_m^x\frac{du}{\sqrt{a^2-u^2}}
+             \ge t(m,M)-t(x,M).
+\]
+The first bound for eight arms after insertion in \eqref{eq:budgets}
+below gives $D_8<.443$. A second insertion would cost at least
+$2\arccos(.94)>.69$, contradicting $D_n\ge0$.
+Hence $\mathcal P_1$ applies after one insertion, as well as in
+the six-arm case without an insertion.
+
+\subsection{Bounds on the excess angles}\label{sec:budgets}
+We combine \eqref{eq:budget} with $\sum(t-2\pi/n)=-D_n$.
+For weights $r_k\ge0$ common to all arms set
+\begin{equation}\label{eq:node}
+ p(m,M)=\sum_k r_k B_k+\nu(t-2\pi/n),\qquad
+ \nu=1-\sum_k c_k r_k\ge0 .
+\end{equation}
+Then $\sum p\le-(\sum c_k r_k+\nu)D_n=-D_n$. To bound this
+sum from below we minimize over two paths joining opposite contacts,
+keeping a common interval for each intermediate radius
+(Appendix~\ref{app:cycle}). The table lists the coefficients of
+$D_n$ in \eqref{eq:budget} and the resulting upper bounds.
+\begin{equation}\label{eq:budgets}
+\begin{array}{l|cc|r}
+ &c_7&c_{8.5}&D_n\text{ at most}\\\hline
+ \text{original eight}&.31&.58&.297296\\
+ \text{eight after insertion}&.31&.58&.442780\\
+ \text{after excluding a second insertion}&.730&.964&.350712\\
+ \text{six without insertion}&\multicolumn{2}{c|}{c_8=.906}&1.187541
+\end{array}
+\end{equation}
+Both eight-arm cases have $m>1.09$. Indeed, marking a valley at
+most $1.09$ gives strictly positive lower bounds
+for $\sum p$, contradicting $\sum p\le-D_8$.
+\[
+\begin{array}{l|cc|c}
+  &(c_7,c_{8.5})&(r_7,r_{8.5})&\text{lower bound}\\\hline
+ \text{original eight}&(.31,.58)&(.390,.150)&.0224\\
+ \text{eight after insertion}&(.730,.964)&(.350,.100)&.0044
+\end{array}
+\]
+
+\paragraph{Passing to convex bodies.}
+Approximate $K$ by inscribed polygons, translated and rescaled
+to restore $b=0$ and $P=4\pi$. The support and radial functions
+converge uniformly. We use the rows of \eqref{eq:rows} chosen for
+$K$, with each polygon's own $b_*$ in A. Since $b_*$ converges,
+the integrated bounds follow from convergence of area moments,
+up to $o(1)$. All spectral tests were made on $K$. Both \eqref{eq:support} and the additional bound
+$\max\widehat h<2.002$ in B persist.
+The strict margins for four negative runs and for ten crossings
+are uniform by compactness of the endpoint ranges.
+Indeed the lower bounds for $B+\pi/2$ in A and B and for
+$B-\pi/5$ on the crossing rectangle in C are strictly positive
+on the closed ranges checked in Appendix~\ref{app:run}.
+Each sufficiently close polygon thus has
+six or eight arms. Passing to a subsequence fixes the case, including
+whether an extra peak was selected. The intermediate bound $.442780$ in \eqref{eq:budgets} is below
+$.443$, so the exclusion of a second insertion persists. The other
+bounds $.297296,.350712,1.187541$ leave positive margins below
+$.2973,.351,1.188$, respectively. Adjacent contacts stay
+separated by at least their angles $t$, uniformly positive by
+\eqref{eq:ordinary} and \eqref{eq:insert}. After a further subsequence all selected angles converge. The
+equalities $h=\rho$ at these angles and the bounds $m\le h,\rho\le M$
+on the intervening arcs pass to the limit. The two endpoint
+directions still support $K$ at their radial contacts. The cyclic
+order of normals therefore gives the same tangent distance bound
+on each limiting arc. Every original valley still satisfies
+$.79g\le m\le1.535g$, and each original peak has $M\ge1.6085g$.
+The two arms at the inserted peak retain $m\le.94M$.
+In either eight-arm case the low-valley exclusion gives $m\ge1.09$
+in the limit.
+Since $I_F,t,\ell$ are continuous functions of the two endpoints,
+the limiting sums satisfy \eqref{eq:budget} with no error.
+In particular, the active lists and the bounds used below are
+\begin{equation}\label{eq:active}
+\begin{array}{l|cc}
+ &\text{pairs in \eqref{eq:budget}} & \text{total excess}\\\hline
+ \text{original eight}&\mathcal P_0&D_8<.2973\\
+ \text{eight after insertion}&\mathcal P_1&D_8<.351\\
+ \text{six without insertion}&\mathcal P_1&D_6<1.188 .
+\end{array}
+\end{equation}
+In all cases $\omega<\pi$ since $t<1.2$ and $\delta<1.188$.
+Only the selected contacts enter \eqref{eq:active}. The intervening
+arcs may have further local extrema.
+
+\section{Transport of the two model eigenfunctions}\label{sec:models}
+We transport eigenfunctions of the square in both eight-arm cases
+of \eqref{eq:active}, and of the equilateral triangle for six arms
+with $\max_j\delta_j\le.078$. On each arm we separate the contribution
+of the comparison triangle from that of the angular excess.
+
+\subsection{Transport and the mean correction}\label{sec:transport}
+Measure $\theta$ from the valley towards the peak in local
+coordinates, so $0\le\theta\le\omega$. Match the outer point of radius
+$\rho(\theta)$ with the point of the same radius on the comparison
+triangle. Its angle there is $s$. Set
+\begin{equation}\label{eq:real}
+ s=\arccos(m/\rho),\quad v=s',\quad a=\theta-s,\quad
+ z=\delta-a,\qquad R=m\sec s .
+\end{equation}
+At almost every point of the arc, the tangent distance bound from
+Section~\ref{sec:geometric-reduction} gives
+\[
+ \frac{\rho}{\sqrt{1+(\rho'/\rho)^2}}\ge m,\qquad
+ |\rho'/\rho|\le\tan s.
+\]
+For $0<\epsilon<m$ put $s_\epsilon=\arccos((m-\epsilon)/\rho)$.
+Then $|s_\epsilon'|=|\rho'/\rho|/\tan s_\epsilon\le1$ almost
+everywhere. Since $\rho$ is Lipschitz, $s_\epsilon$ is absolutely
+continuous. Passing to the uniform limit proves that $s$ in \eqref{eq:real}
+is $1$-Lipschitz.
+
+Even when $s$ decreases, $a$ is nondecreasing from $0$ to $\delta$.
+Thus $da=(1-v)\dd\theta$ is a nonnegative measure of mass $\delta$
+and $z$ is the remaining excess. By the chain rule,
+\[
+ \int_0^\omega f(s)\dd\theta
+   =\int_0^t f(s)\dd s+\int_0^\omega f(s)\dd a
+ \quad\text{for every continuous }f.
+\]
+Here $\dd s=v\dd\theta$ is signed. Integrating $f(s)v$ uses only
+the endpoint values of a primitive at $0,t$. For arclength we obtain
+\begin{equation}\label{eq:radialcost}
+ dL=R\sqrt{1+v^2\tan^2s}\dd\theta=R\sec s\dd s+\chi\dd a,\qquad
+ \chi=R\frac{\sqrt{1+v^2\tan^2s}-v\sec s}{1-v}.
+\end{equation}
+At $v=1$ we use the limit $\chi=m$.
+
+Choose a smooth field $U(r,s)$ vanishing at the origin on
+$\Delta=\operatorname{conv}\{0,m,m+i\ell\}$. On the actual arm put
+$\widetilde U(r,\theta)=e^{ia}U(r,s)$.
+We rotate both argument and value back to physical coordinates,
+conjugating both on clockwise arms. Since $U,U_s=O(r)$ and $s$
+is Lipschitz, matching traces on the common rays suffice for
+$\widetilde U\in H^1(\Omega)$.
+
+\paragraph{Subtraction of the mean.}
+To estimate $A^{-1}|\int_\Omega\widetilde U|^2$ locally we use
+two cancellations. We can subtract $\alpha X$ since $\int_\Omega X=0$,
+and we can add opposite vectors on either side of each common ray.
+For real $\alpha$ attach real coefficients $b_L,b_H$ to the valley
+and peak. Write $\zeta=e^{it}$ and set
+\[
+ B(s)=\int_0^R r(U-\alpha r e^{is})\dd r,\quad
+ V(s)=i b_L+\int_0^s B(w)\dd w,\quad D_0=V(t)-i b_H\zeta .
+\]
+With the same coefficient on both sides of each contact,
+differentiating $e^{ia}V(s)$ gives
+\[
+ \int_{\rm arm}(\widetilde U-\alpha X)+i(b_L-b_H e^{i\omega})
+   =e^{i\delta}D_0+\int e^{ia}(B-iV)\dd a .
+\]
+In fact $\dd(e^{ia}V)=e^{ia}(B\dd s+iV\dd a)$. A common ray at
+physical angle $\theta_0$ contributes opposite multiples of
+$i e^{i\theta_0}$ from the two reflected coordinates, so the endpoint
+vectors cancel in the sum. Since
+$\int_0^t R^2\dd s=m\ell$, the arm has area
+$(m\ell+\int R^2\dd a)/2$. Weighted Cauchy--Schwarz now gives
+\[
+ \frac1A\left|\int_\Omega\widetilde U\right|^2
+ \le\sum_{\rm arms}\left(\frac{2|D_0|^2}{m\ell}
+              +\int\frac{2|B-iV|^2}{R^2}\dd a\right).
+\]
+
+\paragraph{The contribution of an arm.}
+For the angular derivative we use
+\[
+ |iU+v(U_s-iU)|^2=v|U_s|^2+
+                 (1-v)(|U|^2-v|U_s-iU|^2).
+\]
+As for the area, the term $v|U_s|^2$ integrates over the
+comparison triangle. The remaining term is integrated against $da$.
+Let $P_j$ denote the outer arc length on arm $j$ and $\tau=2\pi/n$.
+Since $\sum_j(P_j-2\omega_j)=\sum_j(\omega_j-\tau)=0$, we may
+subtract $k(P_j-2\omega_j)+c(\omega_j-\tau)$ on each arm.
+With $\alpha,k,c$ common to all arms and $k\ge0$, define
+\begin{align*}
+ \Pi&=\int_\Delta(|U|^2-|\nabla U|^2)
+       -\frac{2|D_0|^2}{m\ell}-k(\ell-2t)-c(t-\tau),\\
+ \mathcal L(s,v)&=\int_0^R r\left(|U|^2-|U_r|^2-
+           \frac{|U|^2}{r^2}+v\frac{|U_s-iU|^2}{r^2}\right)\dd r
+      -k(\chi-2)-c-\frac{2|B-iV|^2}{R^2}.
+\end{align*}
+Combining the energy, length and mean estimates yields
+\begin{equation}\label{eq:transplant}
+ J_\Omega(\widetilde U)\ \ge\
+               \sum_{\rm arms}\left(\Pi+\int\mathcal L(s,v)\dd a\right).
+\end{equation}
+
+\paragraph{A lower bound for the slope.}
+For $f(v)=R\sqrt{1+v^2\tan^2s}$, \eqref{eq:radialcost} gives
+$\chi=f(1)-(f(1)-f(v))/(1-v)$. Thus $\chi$ is nonincreasing
+in $v$ by convexity of $f$. Hence $\mathcal L$ is
+nondecreasing in $v$. At a regular boundary point the outer normal is
+proportional to $e^{i\theta}(1-iv\tan s)$. The peak lies in the
+supporting half-plane, so
+\[
+ M\{\cos(\omega-\theta)-v\tan s\sin(\omega-\theta)\}\le R .
+\]
+Since $\omega-\theta=t-s+z$, we have for $s>0$ and $\theta<\omega$
+\begin{equation}\label{eq:slope}
+ v\ge\max\left(-1,
+     \frac{\cos(t-s+z)-\cos t/\cos s}{\sin(t-s+z)\tan s}\right),
+ \qquad z=\delta-a .
+\end{equation}
+The quotient decreases with $z$
+because $(\cos x-b)/\sin x$ decreases on $(0,\pi)$ for $0<b\le1$.
+At $s=0$ we use $v\ge-1$. The case $s=t,z=0$ occurs only at
+$\theta=\omega$, a null set for $\dd a$. All density estimates below
+are for $0\le s\le t$, $|v|\le1$ with this convention and
+\eqref{eq:slope} wherever its quotient is defined.
+
+\paragraph{Matching the traces.}
+On $\Delta$ write $X=mu+i\ell w$, $(u,w)\in
+\mathcal T=\{0\le w\le u\le1\}$ and $\xi=u-w$.
+The rays are $w=0$ and $u=w$. If $h,H$ are the model radii, put
+$p=m-h$, $q=M-H$. In both models the correction has the form
+\[
+ \mathcal R=pP_1(\xi)+q\zeta P_2(w)
+      +(pL_1+qL_2)\cdot(\xi w,\xi w^2,\xi^2w).
+\]
+Here $P_1,P_2$ are real cubics vanishing at zero and $L_1,L_2$
+are complex triples. For $L=(\lambda_1,\lambda_2,\lambda_3)\in\mathbb C^3$
+and $v\in\R^3$ we write $L\cdot v=\sum_{j=1}^3\lambda_j v_j$.
+Only the first term survives on the valley ray
+and only the second on the peak ray. Thus the trace depends on
+the shared radius alone, while the mixed terms allow us to change
+the field inside the arm. Appendix~\ref{app:coeff} lists the coefficients and the mean
+corrections for each field.
+
+\subsection{The original four-peak configuration}\label{sec:four}
+For the square let $h=\pi/2$, $H=\sqrt2h$, $k=h$ and $c=\pi-1-h^2$.
+The first positive modes $\sin x,\sin y$ of the centered square
+restrict to $\sin(hu),\sin(hw)$ on one arm. We choose the second
+coefficient so that their combination is parallel to $\zeta$ on $u=w$. Put $C=\mathbf{1}_{4M^2\le5m^2}$
+and take
+\begin{equation}\label{eq:squareprofile}
+ U^{(\gamma)}=\sin(hu)+(\sqrt2\zeta-1)\sin(hw)+\mathcal R
+   +i\zeta\{\gamma w+C\xi w(.28-.20w+.06\xi)\}.
+\end{equation}
+For the tangential component on each peak ray we choose $\gamma\in\{.04 j:-4\le j\le4,\ j\in\mathbb Z\}$
+on one arm and $-\gamma$ on the other. Reflection reverses $i$, so these
+traces match. We write $\Pi_{\gamma}$ for the corresponding triangle term
+in \eqref{eq:transplant}.
+
+\paragraph{The gain from angular excess.}
+For all nine values of $\gamma$, $1.09\le m\le1.857$ and
+$1.944\le M\le2.455$, Appendix~\ref{app:density} gives
+\begin{equation}\label{eq:step}
+ \mathcal L(s,v)>L(z):=
+ \begin{cases}
+ .19&0\le z\le.118,\\
+ .10&.118<z\le.239,\\
+ -.03&.239<z\le.365 .
+ \end{cases}
+\end{equation}
+Since $L$ is nonincreasing, its average over $[0,\delta]$ decreases
+with $\delta$. By \eqref{eq:active}, $0\le\delta<.2973$.
+For $\delta>0$ the change of variable $z=\delta-a$ gives
+\[
+ \frac1\delta\int\mathcal L\dd a>
+ \frac{.118(.19)+.121(.10)-.0583(.03)}{.2973}>.11 .
+\]
+The two arms incident to a peak have a common $M$ and possibly
+different valley radii $m,\tilde m$. We choose a common parameter up to sign. Their best total is
+\begin{equation}\label{eq:peak}
+ W_*(m,M,\tilde m)=\max_\gamma\{\Pi_{\gamma}(m,M)+\Pi_{-\gamma}(\tilde m,M)\}.
+\end{equation}
+Since the valley trace is independent of $\gamma$, we can maximize
+separately at each peak. With $D=D_8$, \eqref{eq:transplant} gives
+$\sum_{\rm peaks}W_*+.11D\le0$.
+
+\paragraph{Summing over the four peaks.}
+Partition $[1.09,1.857]$ for $m$ and $[1.944,2.455]$ for $M$ into
+closed cells of length $.004$, shortening the last cell. If a radius
+belongs to two cells we use the same choice on both incident arms.
+For each smooth branch on a product cell $E$, let
+\[
+ P_\gamma(E)=\min_{v\in\operatorname{corners}(E)}
+      \underline{\Pi_\gamma}(v)-2C_2(.004)^2/8,
+\]
+where the underline denotes a lower bound rounded down at scale $10^7$. Here $C_2=20$ for $C=0$ and $100$ for $C=1$.
+On a cell meeting the switch $4M^2=5m^2$ we use the smaller of the
+bounds obtained by extending each branch to all four corners.
+Interval differentiation on parent cells of width at most $.008$
+gives $\partial_{mm}\Pi_\gamma,\partial_{MM}\Pi_\gamma<C_2$ for
+each applicable branch. Thus $P_\gamma(E)<\Pi_\gamma$ by
+Appendix~\ref{app:cycle}.
+
+For valley cells $i,k$ and a common peak cell $j$ put
+\[
+ W_{\rm raw}=\max_\gamma
+ \{P_\gamma(i\times j)+P_{-\gamma}(k\times j)\},\qquad
+ W=\begin{cases}
+ \max(0,W_{\rm raw})&\min j\ge2.177,\\
+ W_{\rm raw}&\min j<2.177.
+ \end{cases}
+\]
+Here $\min j$ is the lower endpoint of $j$. By \eqref{eq:peak},
+$W_{\rm raw}<W_*$. If $\min j\ge2.177$, then $C=0$ on both arms,
+and $\gamma=0$ gives $W_*\ge0$ by \eqref{eq:clip}.
+Thus $W\le W_*$, with equality possible only when both arms attain
+equality in \eqref{eq:clip}, so $m=\tilde m=h$ and $M=\sqrt2h$.
+If every $W\ge0$, then $\sum W_*+.11D\le0$ requires these data
+at every peak and $D=0$.
+If $\min W<0$, we use \eqref{eq:budget} to compensate for the loss
+at a peak. We add to each arm
+\begin{equation}\label{eq:price}
+ p_{r,s,c}=rB_7+sB_{8.5}-c(t-\pi/4),\qquad
+ r,s\ge0,\quad 0\le c\le .11+.31r+.58s .
+\end{equation}
+Here $r,s,c$ are weights used only in \eqref{eq:price}, independent
+of the parameters in $\mathcal L$. By \eqref{eq:active},
+$\sum p_{r,s,c}\le(c-.31r-.58s)D\le.11D$.
+It therefore suffices to prove $\sum W+\sum p_{r,s,c}>0$.
+On each arm we bound \eqref{eq:price} separately by
+\[
+ \min_{v\in\operatorname{corners}(E)}\underline p_{r,s,c}(v)
+    -10^{-7}\lceil40[26(r+s)+11c]\rceil .
+\]
+At a corner we combine lower bounds for $B_7,B_{8.5}$ with an
+upper bound for $t-\pi/4$ and round down at scale $10^7$.
+The deduction uses the second derivative bounds of
+Appendix~\ref{app:density} and $10^7\cdot2(.004)^2/8=40$.
+For the row $[l,u)$ containing $\min W$ we retain triples of
+cells (valley, peak, valley) with $W\ge l$. At a marked minimum
+we also impose $W<u$. For valley cells $i,k$
+we minimize
+$W$ plus the two cell lower bounds on \eqref{eq:price} over a common
+peak cell. Write $F_{ik}$ for this minimum and $G_{ik}$ for its
+marked version. Both arrays are symmetric, since the set of
+parameters is invariant under $\gamma\mapsto-\gamma$. We orient
+the cycle so that a marked minimum comes first on one path. Each path between opposite valley cells $i,k$ contains two peaks. Minimizing over the
+intermediate valleys $b,d$ gives the lower bound
+\begin{equation}\label{eq:cycle}
+ \min_{i,k}\left[\min_b(F_{ib}+F_{kb})+
+                       \min_d(G_{id}+F_{kd})\right].
+\end{equation}
+The least recorded $W$ is $-.3449748$. The last column gives
+\eqref{eq:cycle} in units of $10^{-7}$.
+\[
+\begin{array}{c|rrr|r}
+ [l,u)&r&s&c&\text{minimum}\\\hline
+ {}[-100,-.07)&.14&.11&.2172&9051\\
+ {}[-.07,-.04)&0&.09&.1622&15332\\
+ {}[-.04,-.01)&0&.025&.1245&95630\\
+ {}[-.01,0)&0&0&.04&33984
+\end{array}
+\]
+In each row $\sum W_*+.11D\ge\sum W+\sum p_{r,s,c}>0$, a
+contradiction. Only the square data with $D=0$ remain.
+
+\subsection{The inserted-peak configuration}\label{sec:weak}
+Since $m\le x\le.94a$ at insertion, both arms at the new peak
+satisfy
+\[
+ 1.780\le M\le1.946,\qquad 1.09\le m\le\min(1.857,.94M).
+\]
+We keep \eqref{eq:squareprofile} at the three ordinary peaks.
+At the inserted peak we set $\gamma=C=0$, add the polynomial in
+Appendix~\ref{app:coeff} and adjust $b_H$ by $-.08+.185(M-1.85)$
+on both incident arms. The added field vanishes on the valley ray.
+Its peak trace depends only on $M$ and relative distance along that ray.
+
+On the two modified arms $\mathcal L>.08$ by Appendix~\ref{app:density}.
+For an ordinary arm with $0<\delta\le D<.351$, the average of
+\eqref{eq:step} is at least
+$(.118(.19)+.121(.10)-.112(.03))/.351>.08$.
+Thus $\sum W_*+.08D\le0$, where at the inserted peak $W_*$ denotes the sum of its two modified triangle contributions.
+By \eqref{eq:active} use \eqref{eq:price} with
+$0\le c\le .08+.730r+.964s$ instead.
+
+We again use \eqref{eq:cycle}, now with $F$ for an ordinary peak and
+$G$ for the inserted peak. We take the diagonal $i,k$ through a largest
+valley and orient it so that the path with the inserted peak has order
+$G,F$. In a row $[l,u]$ we allow all valleys up to $u$, requiring at
+least one of $i,k$ to meet $[l,u]$. We round the upper limit on $c$
+down to a multiple of $.0001$.
+
+We use the grids of Section~\ref{sec:four} and a further grid of
+step $.004$ on $[1.780,1.946]$, shortening the last cell.
+For both types of peak we interpolate the sum
+$\Pi_\gamma+p_{r,s,c}$ on each arm. For each smooth branch on a
+cell $E$ of side at most $.004$ we use the lower bound
+\[
+ \min_{v\in\operatorname{corners}(E)}
+ \big\{\underline{\Pi_\gamma}(v)+\underline p_{r,s,c}(v)\big\}
+ -10^{-7}\big(40C_2+\lceil 40[30(r+s)+11c]\rceil\big).
+\]
+The underlines are corner bounds rounded down at scale $10^7$.
+The two terms are evaluated at the same corner before minimization.
+The two curvature bounds add in the interpolation estimate of
+Appendix~\ref{app:cycle}. For ordinary arms $C_2=20$ or $100$
+as in Section~\ref{sec:four}, taking the smaller lower bound across
+the switch. For inserted arms $C_2=115$. We split at $m=1.40,1.73$
+where $p_c=\max(-.18,\min(.15,m-1.58))$ changes formula.
+
+For a common peak cell we sum the two arm bounds with parameters
+$\gamma,-\gamma$ and maximize over $\gamma$ at an ordinary peak.
+At the inserted peak we use only $\gamma=0$. Minimizing the sums
+over the common peak cell gives $F$ and $G$.
+The minima
+in units of $10^{-7}$ are
+\[
+\begin{array}{c|rr|r}
+ \text{maximum valley radius}&r&s&\text{minimum}\\\hline
+ {}[1.090,1.612]&0&.0330&219620\\
+ {}[1.612,1.660]&.0137&.0466&35474\\
+ {}[1.660,1.700]&.0640&.0270&41720\\
+ {}[1.700,1.762]&.0440&.0545&154749\\
+ {}[1.762,1.857]&.1093&.0581&75843
+\end{array}
+\]
+Their positivity excludes this case.
+
+\subsection{Three peaks and maximum excess at most 0.078}\label{sec:small}
+Suppose $n=6$ and $\max_j\delta_j\le.078$.
+For the equilateral triangle $h=g$, $H=2h$, $\varphi=\pi u/3$ and $\psi=\pi w/3$.
+A pair of eigenfunctions in complex notation is
+\[
+ U_0=\tfrac23[(\sqrt3\sin \varphi+\cos \varphi)e^{i\psi}-e^{-2i\psi}].
+\]
+The real linear map $R_\zeta(a+ib)=a+b(2\zeta-1)/\sqrt3$ fixes the valley
+direction and takes $e^{i\pi/3}$ to $\zeta$. We use
+\begin{equation}\label{eq:triangleprofile}
+ U=R_\zeta U_0+\mathcal R,\qquad k=4h/3,\quad
+ c=4/3+16\sqrt3\pi/27-32\pi^2/81 .
+\end{equation}
+
+On $w=0$ the value of $U_0$ is real, and on $w=u$ it is
+$\tfrac23 e^{i\pi/3}(1-2\cos(2\varphi+\pi/3))$.
+Thus $R_\zeta$ aligns the second trace with the peak ray.
+For this model $\mathcal L$ can be estimated together with
+$\Pi$. Set $A_*=\Pi-.001(p^2+q^2)$. On the endpoint range in
+\eqref{eq:ordinary} with $.79h\le m\le1.535h$,
+Appendices~\ref{app:positive} and~\ref{app:density} give, respectively,
+\begin{equation}\label{eq:triangle}
+ A_*\ge0,\qquad A_*+.078\mathcal L>0
+       \quad (0\le z\le.078).
+\end{equation}
+For $0<\delta\le.078$, integration yields
+$A_*+\int\mathcal L\dd a>(1-\delta/.078)A_*\ge0$.
+For $\delta=0$ we have $\Pi\ge.001(p^2+q^2)$.
+Since the sum in \eqref{eq:transplant} is nonpositive, every
+arm has $\delta=0$ and $m=h$, $M=2h$.
+
+\subsection{First variations at the two equality cases}\label{sec:bern}
+For the square with $\gamma=C=0$ and for the equilateral triangle,
+we choose $k,c$ so that $\Pi=d\Pi=0$ at the model. This cancellation is essential for the
+interval tests near equality.
+
+Write $S=\int_\Delta(|U|^2-|\nabla U|^2)$. At either model
+$D_0=0$ by the choice of $b_L,b_H$ in
+Appendix~\ref{app:coeff}. In Cartesian coordinates the fields are
+$(\sin x,\sin y)$ for the square and $U_0$ with
+$\varphi=\sqrt3 x/2$, $\psi=y/2$ for the triangle. Direct differentiation gives
+$-\Delta U=U$ and $\partial_n U=0$ on the outer side. On each ray
+$U$ is radial and $\partial_n U$ is perpendicular to the ray.
+Integration by parts now gives $S=0$. Also $\ell=2t$ and $t=\tau$,
+so $\Pi=0$.
+
+Let $\ell_0$ be the model value of $\ell$ and put
+\[
+ E_x=\int_\Delta|\partial_x U|^2,\qquad E_y=\int_\Delta|\partial_y U|^2,\qquad
+ B_*=\int_{\text{peak ray}}\partial_n U\cdot iU\dd s ,
+\]
+all evaluated at the model. Under pullback by
+$\operatorname{diag}(m/h,\ell/\ell_0)$ the area factor multiplies
+$S=0$. Scaling the two derivatives and varying the field gives
+\[
+ dS=\frac{2E_x}{h}\dd m+\frac{2E_y}{\ell_0}\dd\ell-2B_*\dd t .
+\]
+Indeed the field variation reduces to
+$-2\int_{\partial\Delta}\partial_n U\cdot dU$ by integration by parts.
+Radial variations are orthogonal to $\partial_n U$, leaving only
+the rotation $iU\dd t$ of the peak trace.
+
+The integrals at the two models are
+\[
+ \begin{array}{c|cccc}
+ &\ell_0&E_x&E_y&B_*\\\hline
+ \text{square}&h&(h^2-1)/4&(h^2+1)/4&1\\
+ \text{equilateral triangle}&\sqrt3h&(h^2-1)/\sqrt3&(h^2+1)/\sqrt3&2/3
+ \end{array}
+\]
+For the square one integrates $\cos^2 x,\cos^2 y$ on $0\le y\le x\le h$.
+On the diagonal $x=y$, the square gives
+$B_*=2\int_0^h\cos x\sin x\dd x=1$.
+For the triangle $0\le\psi\le\varphi\le\pi/3$ with area element
+$4\dd\varphi\dd\psi/\sqrt3$. Writing $a(\varphi)=2\cos(\varphi-\pi/3)$,
+\[
+ (U_0)_x=a'e^{i\psi}/\sqrt3,\qquad
+ (U_0)_y=i(a e^{i\psi}+2e^{-2i\psi})/3 .
+\]
+We have $|a'|^2=2-2\cos(2\varphi-2\pi/3)$ and
+$9|(U_0)_y|^2=a^2+4+4a\cos(3\psi)$. Integrating first in $\psi$,
+the two nonconstant integrals needed are
+\[
+ \int_0^{\pi/3}\varphi\cos(2\varphi-2\pi/3)\dd\varphi=3/8,\qquad
+ \int_0^{\pi/3}a(\varphi)\sin(3\varphi)\dd\varphi=9/8 .
+\]
+On $\psi=\varphi$ the outer normal derivative is
+$\tfrac23 i e^{i\pi/3}(1+\cos(2\varphi+\pi/3))$.
+Hence the integrand for $B_*$
+is $4(1-2\cos(2\varphi+\pi/3))(1+\cos(2\varphi+\pi/3))/9$ with
+$ds=4\dd \varphi/\sqrt3$.
+
+Differentiating $m=\ell\cot t$ at the model gives
+$dm=(h/\ell_0)\dd\ell-(H^2/\ell_0)\dd t$. The mean correction is
+quadratic in $D_0$ and has zero differential. Equating the two
+coefficients of $\dd\ell,\dd t$ in $d\Pi$ to zero gives
+\[
+ k=\frac{2(E_x+E_y)}{\ell_0},\qquad
+ c=2k-2B_*-\frac{2E_x H^2}{h\ell_0}.
+\]
+These are the values used in Sections~\ref{sec:four} and~\ref{sec:small}.
+
+To verify positivity beyond first order, put $z_0=\tan(t/2)$.
+Appendix~\ref{app:positive} proves the square estimate
+\begin{equation}\label{eq:clip}
+ \Pi\ge0\quad (\gamma=C=0,\quad
+       (z_0,M)\in[.275,.67]\times[2.17655,2.455]).
+\end{equation}
+This includes the cells with $M\ge2.177$ in Section~\ref{sec:four},
+since $z_0=\sqrt{(M-m)/(M+m)}$. For the triangle we use the same
+argument for $A_*\ge0$ in \eqref{eq:triangle}. In each inequality
+equality requires the corresponding model radii.
+
+\section{Cubic trial fields on six sectors}\label{sec:sixmiddle}
+For six arms it remains to treat
+$.078\le d:=\max_j\delta_j\le D:=D_6<1.188$ by \eqref{eq:active}.
+We construct cubic fields directly on the sectors with common traces
+and independent interior coefficients. To estimate the integrals
+we replace each outer arc by two segments tangent to the circle
+of radius $m$.
+
+\subsection{Common traces and cancellation on the six rays}
+Number the arms cyclically so that $\delta_0=d$ and arm $j$
+joins rays $j$ and $j+1$ modulo six. Take ray 0 to be a valley,
+reflecting the plane if necessary. On each arm use coordinates
+oriented from valley to peak. Thus on odd arms we reflect both
+arguments and values. Write $K_j$ for the sector, $A_j$ for its
+area and $P_j$ for the length of its outer arc.
+
+Write $n_a=e^{ia}$. In local coordinates the valley and peak are
+$v=m$ and $Z=M n_\omega$, with $\omega=t+\delta<\pi$.
+We write $X=m\xi+Z\eta$ with $\xi,\eta$ real.
+Let $L,H$ be the even and odd indices among $j,j+1$ modulo six,
+and let $\sigma=(-1)^j$.
+A mixed monomial vanishes on both rays. We therefore choose
+a field $F$ and a correction $\mathcal T_j$ of the form
+\begin{align}
+ F(X)&=\sum_{n=1}^3\big(a_n(m)\xi^n+n_\omega b_n(M)\eta^n\big)
+ +i\sigma(\tau_L\xi+n_\omega\tau_H\eta)
+ +\xi\eta(f+j_*\xi+h_*\eta),\label{sm:F}\\
+ \mathcal T_j&=i\{a_4(m)-n_\omega b_4(M)\}+\sigma(-p_L+n_\omega p_H).\label{sm:T}
+\end{align}
+Here $a_n,b_n$ are real affine functions common to all sectors.
+We attach a pair of real numbers $\tau_r,p_r$ to ray $r$.
+In physical coordinates, a point a fraction $s$ of the way along
+ray $L$ has field value
+\[
+ e^{i\theta_L}\left(\sum_{n=1}^3 a_n(m)s^n+i\tau_Ls\right),
+\]
+where $\theta_L$ is its direction. Indeed the sign $\sigma$ cancels
+the change of sign of $i$ under reflection. The same formula holds
+on ray $H$ with $b_n(M),\tau_H,\theta_H$. Thus the traces agree
+for any complex coefficients $f,j_*,h_*$, and the resulting field
+lies in $H^1(\Omega)$. In the physical sum $\sum_j\mathcal T_j$ the two terms at
+each ray cancel, since both $i$ and $\sigma$ change sign between
+neighbors.
+
+For real parameters $\alpha,k,c$, common to all six arms and with
+$k\ge0$, put
+\begin{align}
+ Q(B)&=\int_B(|F|^2-|\nabla F|^2)
+  -\frac1{|B|}\left|\int_B(F-\alpha X)+\mathcal T_j\right|^2,\nonumber\\
+ J_j&=Q(K_j)-k(P_j-2\pi/3)-c(\omega_j-\pi/3).\label{sm:J}
+\end{align}
+Since $\int_\Omega X=0$ and the corrections cancel, the vectors
+in the six squared norms sum to $\int_\Omega F$ in physical
+coordinates. Weighted Cauchy--Schwarz with weights $A_j$ and
+$\sum P_j=4\pi$, $\sum\omega_j=2\pi$ give
+\begin{equation}\label{sm:global}
+                     J_\Omega(F)\ \ge\ \sum_{j=0}^5 J_j .
+\end{equation}
+To redistribute contributions between neighbors we may replace
+$J_j$ by
+\begin{equation}\label{eq:phiprime}
+ J'_j=J_j+(-1)^j\{\phi_j(s_j)+\phi_{j+1}(s_{j+1})\},
+\end{equation}
+where $s_i$ is the radius on ray $i$ and the function $\phi_i$
+is common to both incident sectors. Each summand then cancels with
+its neighbor. Write $\Psi_j=J^\prime_j-J_j$.
+
+\subsection{The reference sector and the cutting line}
+The broken line $vEZ$ follows the valley support to $E$, then
+the tangent through $Z$ to the circle of radius $m$.
+With $q_a=i n_a$, $w=\tan(\delta/2)$ and $u=mw$, set
+\[
+ E=m+iu=m n_\delta-u q_\delta,\qquad
+ Z=m n_\delta+\ell q_\delta,\qquad
+ T_*=\operatorname{conv}\{0,v,E,Z\}.
+\]
+The area and outer length are $A_*=m(\ell+2u)/2$, $L_*=\ell+2u$.
+Within the wedge,
+$T_*$ is defined by $X\cdot n_0\le m$, $X\cdot n_\delta\le m$.
+The first inequality holds throughout $K_j$. Cutting along the
+second line gives three regions
+\[
+ K^-=K_j\cap T_*,\qquad K^+=K_j\setminus T_*,\qquad
+ B^-=T_*\setminus K_j .
+\]
+Figure~\ref{fig:sector} shows the cap $K^+$ and the missing
+region $B^-$. The second tangent can cut through $K_j$.
+The segment
+$[m n_\delta,Z]$ belongs to $K_j$, by the radial lower bound and
+convexity. Hence the cutting chord is $[Q_0,Z]$, where
+$Q_0\in[E,m n_\delta]$. This includes the case when the line is
+supporting and the cap has zero area. In polar coordinates about 0,
+\begin{align}
+ B^-&\subset\{(\theta,r):0\le\theta\le\delta,\
+       m\le r\le m\sec(\min(\theta,\delta-\theta))\},\label{sm:low}\\
+ |B^-|&\le m^2(w-\delta/2),\qquad
+ |K^-|\ge A_f:=m(\ell+m\delta)/2.\nonumber
+\end{align}
+Indeed the reference outer edge for $\delta\le\theta\le\omega$
+is already present in $K_j$. For $0\le\theta\le\delta$ the two lines and $\rho\ge m$ give
+the stated radial bounds. Integrating the resulting area gives
+$m^2\int_0^{\delta/2}(\sec^2\theta-1)\dd\theta=m^2(w-\delta/2)$.
+Let $L^-$ be the outer length of $K^-$, including the chord.
+At regular outer boundary points the normal angles lie between
+$0$ and $\omega$ by convexity and the two endpoint supports.
+Their support heights in $K^-$ are at least $m$, including on the
+cut line. The two straight radial edges have zero flux for $X$.
+Consequently
+\begin{equation}\label{sm:minus}
+       m L^-\le 2|K^-|=m L_*-2|B^-| .
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.6,line cap=round,line join=round,font=\small]
+ \coordinate (O) at (0,0);
+ \coordinate (v) at (2,0);
+ \coordinate (E) at (2,{2/sqrt(3)});
+ \coordinate (Q) at ({2*sqrt(3)-2},{2*sqrt(3)-2});
+ \coordinate (F) at (1,{sqrt(3)});
+ \coordinate (W) at ({sqrt(3)-.75},{1+.75*sqrt(3)});
+ \coordinate (Z) at ({1-sqrt(315)/8},{sqrt(3)+sqrt(105)/8});
+ \fill[black!5] (O)--(v) arc[start angle=0,end angle=30,radius=2]--(Q)--(Z)--cycle;
+ \fill[blue!17] (Z)--(W)--(Q)--cycle;
+ \fill[orange!36] (v) arc[start angle=0,end angle=30,radius=2]--(Q)--(E)--cycle;
+ \draw[black!65,densely dashed] (O)--(F);
+ \draw[black!65,densely dashed] (v)--(E)--(Z);
+ \draw[thick] (O)--(v) arc[start angle=0,end angle=30,radius=2]--(W)--(Z)--cycle;
+ \draw[black!65] (0.52,0) arc[start angle=0,end angle=60,radius=.52];
+ \draw[black!65] (60:.52) arc[start angle=60,end angle={acos(8/13)+60},radius=.52];
+ \draw[black!65] (F)++(240:.11)--++(150:.11)--++(60:.11);
+ \foreach \x in {O,v,E,F,Q,Z} \fill (\x) circle (1.1pt);
+ \node[below] at (O) {$0$};
+ \node[below] at (v) {$v$};
+ \node[right] at (E) {$E$};
+ \node[above right] at (Q) {$Q_0$};
+ \node[left,inner sep=1pt] at (.78,1.665) {$m n_\delta$};
+ \node[above left,inner sep=1pt] at (Z) {$Z$};
+ \node at (31:.7) {$\delta$};
+ \node at (86:.7) {$t$};
+ \node at (.20,1.24) {$K^-$};
+ \node at (.41,2.30) {$K^+$};
+ \draw[thin] (1.91,.91)--(2.43,.68) node[right] {$B^-$};
+\end{tikzpicture}
+\caption{The actual sector (solid) and reference segments $vEZ$ (dashed).}
+\label{fig:sector}
+\end{figure}
+
+\paragraph{Length of the cap.}
+To bound the extra length of the cap $K^+$ we use polar
+coordinates about $Z$ in the direction $-q_{\omega-\beta}$.
+The cap inequalities $X\cdot n_\delta\ge m$ and
+$X\cdot n_\omega\le M$ imply $\sin(t-\beta)\ge0$ and
+$\sin\beta\ge0$, hence $0\le\beta\le t$ modulo $2\pi$.
+The length $r_\beta$ on this ray, zero on missing rays, satisfies
+\begin{equation}\label{sm:r}
+ 0\le r_\beta\le R_\beta=
+ \min\left\{2M\sin\beta,\frac{m-M\cos\omega}{\sin(\omega-\beta)}\right\},
+             \qquad 0<\beta<t,
+\end{equation}
+by the outer circle and the first support line. Define, for
+$X=Z-r q_{\omega-\beta}$,
+\[
+ h_\beta=M\cos\beta,\quad y=r-M\sin\beta,\quad
+ b=\frac{y+\sqrt{y^2+h_\beta^2-m^2}}{h_\beta+m},\qquad
+ \gamma=2\arctan b .
+\]
+Suppose first that the cap has positive area. At a regular point of
+its outer arc let $\nu$ be the normal angle. Support at $X$ gives
+$(Z-X)\cdot n_\nu\le0$, hence $\psi=\omega-\beta-\nu\ge0$
+since $0\le\nu,\omega-\beta\le\omega<\pi$. Also $m\le X\cdot n_\nu=
+h_\beta\cos\psi+y\sin\psi$. The quadratic inequality for
+$p=\tan(\psi/2)$ reads
+$(h_\beta+m)p^2-2yp\le h_\beta-m$, so $0\le p\le b$.
+Traverse the arc from $Z$ to $Q_0$ using arclength $s$.
+Its unit tangent is $-q_\nu$. Differentiating
+$X=Z-r q_{\omega-\beta}$ gives
+$-q_\nu=-r_s q_{\omega-\beta}-r\beta_s n_{\omega-\beta}$,
+hence
+\[
+               r_s=\cos\psi,\qquad \beta_s=\sin\psi/r .
+\]
+Thus $\beta$ is nondecreasing. Integrating $r_s=\cos\psi$ from $Z$
+to $Q_0$ gives $|Z-Q_0|=\int\cos\psi\dd s$, so
+$P_j-L^-=\int(1-\cos\psi)\dd s$. Since
+$1-\cos\psi=\tan(\psi/2)\sin\psi\le b r\beta_s$, we obtain
+\begin{equation}\label{sm:length}
+             P_j-L^-\le\int_0^t r_\beta b(\beta,r_\beta)\,d\beta .
+\end{equation}
+These identities hold almost everywhere on a rectifiable convex
+arc. Away from $Z$ polar coordinates are locally Lipschitz, so the
+one-dimensional change of variables applies after truncating at
+$Z$. Intervals of constant angle contribute zero to the length
+excess. We pass to the limit at $Z$ and assign zero to missing rays.
+
+\paragraph{Improving the length estimate.}
+For $f_0\ge0$ of class $C^1$ with $f_0(t)=0$, we can add a term of
+nonpositive integral to the lower bound for $-k(P_j-L^-)$.
+With $b=b(\beta,r_\beta)$ this term is
+\begin{equation}\label{sm:potential}
+            r_\beta f_0'(\beta)+
+            f_0(\beta)r_\beta\frac{1-b^2}{2b}.
+\end{equation}
+Indeed $r=0$ at $Z$ and $\beta=t$ at $Q_0$, so
+$\int d(r f_0(\beta))=0$. Its first term is $r f_0'\dd\beta$,
+and its second term is $f_0\cos\psi\dd s$.
+This dominates the second summand of \eqref{sm:potential} times
+$\dd\beta$, since $r\dd\beta=\sin\psi\dd s$ and $\cot\psi\ge\cot\gamma$ on
+$\psi>0$. Where $\psi=0$, we have $\dd\beta=0$ and
+$f_0\cos\psi\dd s=f_0\dd s\ge0$.
+The negative part of the second summand is at most $f_0r_\beta b/2$,
+integrable by \eqref{sm:r}. Its positive part times $d\beta$ is at
+most $f_0[\cos\psi]_+\,ds$.
+When the cap has zero area, set all $r_\beta=0$ and the estimates
+hold with zero cap terms.
+
+Take $f_0=(h_\beta-m)g(\beta)$ with $0\le g\le k/m$.
+Since $(h_\beta+m)b^2-2yb=h_\beta-m$, we have
+\[
+ f_0'+f_0\frac{1-b^2}{2b}
+   =(h_\beta-m)g'+g(mb-r).
+\]
+Thus the sum of $-krb$ and \eqref{sm:potential} is
+\begin{equation}\label{sm:lengthprice}
+          r\{(h_\beta-m)g'-gr-(k-mg)b\}.
+\end{equation}
+To obtain a polynomial bound we use convexity of $b$ in $r$,
+which follows from $h_\beta^2\ge m^2$. The secants from zero to
+the two upper limits in \eqref{sm:r} give
+\begin{equation}\label{sm:secant}
+ b\le b_0+d_0r,\quad b_0=\tan((t-\beta)/2),\qquad
+ d_0\in\left\{\frac{1}{m+h_\beta},\
+          \frac{b_0+w}{\ell+mw}\right\}.
+\end{equation}
+At $r=0$ the positive root is $b_0$. Substitution in the quadratic
+gives $b=\tan((t+\beta)/2)$ on the circle and
+$b=\tan((\omega-\beta)/2)$ on the line. On the circle the difference
+from $b_0$ is $2M\sin\beta/(m+h_\beta)$. On the line the difference
+is $w(1+b_0^2)/(1-b_0w)$, and the intersection radius is
+\[
+ (\ell+mw)\frac{1+b_0^2}{1-b_0w}\frac{w}{b_0+w}
+\]
+by the tangent addition formula. Dividing gives \eqref{sm:secant},
+with endpoint values by continuity along a fixed arm.
+Both chords are valid through $R_\beta$, whichever intersection
+comes first. Since $k-mg\ge0$ either choice gives a lower estimate
+in \eqref{sm:lengthprice}.
+
+\subsection{A lower bound for the sector integral}
+Extend the cubic \eqref{sm:F} of the current arm to the plane.
+We can then evaluate $Q(T_*)$ by integrating polynomials. To compare it with $Q(K_j)$ we expand the
+mean correction about its value on $T_*$. Put
+\[
+ C_0=\frac{\int_{T_*}(F-\alpha X)+\mathcal T_j}{A_*},\quad
+ W=F-\alpha X-C_0,\qquad
+ \Phi=|F-C_0|^2-|\nabla F|^2+2\alpha C_0\cdot X.
+\]
+Since the two sectors use the same $\mathcal T_j$,
+\[
+ \int_{K_j}(F-\alpha X)+\mathcal T_j
+       =|K_j|C_0+\int_{K^+}W-\int_{B^-}W.
+\]
+Expanding the square in \eqref{sm:J} now gives
+\begin{equation}\label{sm:exact}
+ Q(K_j)-Q(T_*)=\int_{K^+}\Phi-\int_{B^-}\Phi
+       -\frac{\big|\int_{K^+}W-\int_{B^-}W\big|^2}{|K_j|}.
+\end{equation}
+For $\delta>0$ set
+\[
+ \epsilon=\frac{10m^2(w-\delta/2)}{A_f},
+ \qquad G=\frac{.9A_f}{t}.
+\]
+In the last term of \eqref{sm:exact} use Cauchy--Schwarz on the
+disjoint union of missing-area points and cap angles, with weights
+$1/\epsilon$ per area element and $G+r_\beta^2/2$ per angle.
+Their total weight is at most $.1A_f+.9A_f+|K^+|\le |K_j|$.
+For $Z_s=Z-s q_{\omega-\beta}$ this gives explicitly
+\[
+ \frac{|\int_{K^+}W-\int_{B^-}W|^2}{|K_j|}
+ \le\epsilon\int_{B^-}|W|^2+
+ \int_0^t\frac{|\int_0^{r_\beta}sW(Z_s)\dd s|^2}{G+r_\beta^2/2}\dd\beta .
+\]
+On $B^-$ we also gain $2k|B^-|/m$ from \eqref{sm:minus}.
+Let $\mathcal D_-$ denote the region on the right of \eqref{sm:low}
+and $[a]_+=\max(a,0)$. We bound the loss on $B^-$ by integrating
+the positive part over $\mathcal D_-$. For the cap we use
+\eqref{sm:lengthprice} and \eqref{sm:secant} and minimize separately
+on each ray. This yields
+\begin{align}
+ J_j &\ge J_*-\mathcal E_-+
+   \int_0^t\inf_{0\le r\le R_\beta}\mathcal B(\beta,r)\,d\beta ,
+       \label{sm:estimate}\\
+ J_*&=Q(T_*)-k(L_*-2\pi/3)-c(\omega-\pi/3),\nonumber\\
+ \mathcal E_-&=\int_{\mathcal D_-}[\Phi+\epsilon|W|^2-2k/m]_+,\nonumber\\
+ \mathcal B(\beta,r)&=
+   \int_0^r s\Phi(Z_s)\,ds
+    -\frac{\big|\int_0^r s W(Z_s)\,ds\big|^2}{G+r^2/2}
+    \nonumber\\[-2pt]
+ &\hspace{12mm}+r\{(h_\beta-m)g'-gr-(k-mg)(b_0+d_0r)\}.\nonumber
+\end{align}
+For $J'_j$ the same lower bound holds with $J_*$ replaced by
+$J'_*:=J_*+\Psi_j$, since $\Psi_j$ depends only on the two endpoints.
+Thus only $m,M,\delta$ and the chosen coefficients enter the bound. When $\delta=0$ the valley support line
+already contains $Z$. Thus the actual sector is precisely $T_*$,
+both correction regions have zero area, and we use $\epsilon=0$
+without dividing by it. The cap infimum is at most zero because $r=0$ is admissible.
+
+\subsection{Bounds for the cap and the missing region}\label{sec:enclose}
+For interval evaluation of \eqref{sm:estimate} we sharpen the
+secant bound on the cap and map the missing-region estimate to a
+fixed rectangle.
+
+\paragraph{The cap.}
+To improve \eqref{sm:secant}, fix one of its two slopes \(d_0\) throughout the parameter cell and write
+\[
+ y_0=M\sin\beta,\quad h_\beta=M\cos\beta,\quad
+ \lambda=(h_\beta+m)d_0-1,\quad
+ L_r=\ell+\lambda r,\quad S_r=\sqrt{(r-y_0)^2+h_\beta^2-m^2}.
+\]
+Choose any constant \(R\ge R_\beta\) on this cell and
+an upper bound \(\lambda_+\ge\max(0,\lambda)\).
+For $0\le r\le R_\beta$ we have
+\[
+ 0\le L_r-S_r=(h_\beta+m)(b_0+d_0r-b),\qquad
+ L_r+S_r\le2(\ell+R\lambda_+).
+\]
+Indeed, \((h_\beta+m)b_0+y_0=\ell\), and \eqref{sm:secant} holds on $[0,R_\beta]$. For the line intersection \(X=m+iY\) one
+has \(Y\sin(\omega-\beta)=h_\beta-m\cos(\omega-\beta)\ge0\),
+so the positive root was used in that chord. Taking the difference
+of squares gives
+\begin{equation}
+ b_0+d_0r-b\ \ge\
+ \frac{r\{2(y_0+\lambda\ell)-(1-\lambda^2)r\}}
+      {2(h_\beta+m)(\ell+R\lambda_+)} .
+ \label{eq:fg-gap}
+\end{equation}
+If $L_r=S_r=0$, both sides of \eqref{eq:fg-gap} vanish.
+On $[0,R_\beta]$, return to the term $-r(k-mg)b$ in
+\eqref{sm:lengthprice}. Since $k-mg\ge0$, substituting the upper
+bound for $b$ from \eqref{eq:fg-gap} gives $\mathcal B$ in
+\eqref{sm:estimate} plus $r(k-mg)$ times the right side of
+\eqref{eq:fg-gap}. We minimize this expression over the larger
+interval $[0,R]$. The infimum can only decrease.
+
+\paragraph{The missing region.}
+For \(0\le q,\tau\le1\), put
+\[
+ a=m(\sec(\delta\min(q,1-q))-1),\qquad
+ r=m+\tau a,\quad X=r e^{i\delta q}.
+\]
+By \eqref{sm:low} the deduction \(\mathcal E_-\) can be taken to be
+\begin{equation}
+ \delta\int_0^1\!\!\int_0^1 a r
+       [\Phi(X)+\epsilon |W(X)|^2-2k/m]_+\,d\tau\,dq .
+ \label{eq:fg-low}
+\end{equation}
+Appendix~\ref{app:cubic} gives the bounds for these integrals.
+In particular, it explains how the infimum over the radius can be
+bounded by a finite minimum of ratios of Bernstein coefficients.
+
+\section{The six-sector estimates and equality}\label{sec:ranges}
+For each range of $d$ we use \eqref{eq:budget} and $d\le D$ to
+restrict the endpoint radii. We then show that the gain on arm 0
+outweighs the possible losses on the other five.
+
+\subsection{Restricting every endpoint}\label{sm:endpoint}
+Fix a valley in cell $x$. Each path to the opposite peak
+has three arms. Using the cell bounds $P_{ji}$ for \eqref{eq:node}
+from Appendix~\ref{app:geometry}, we minimize independently along
+the two paths to obtain
+\begin{equation}\label{sm:paths}
+ D\le -2\min_j\big\{P_{jx}+\min_i(P_{ji}+\min_{j'}P_{j'i})\big\}.
+\end{equation}
+For a prescribed peak we transpose the array. Each choice of
+weights gives an upper bound. We take their minimum in
+\path{endpoints.py}, using $\sum r_k\le1.6$, $\sum kr_k\le13$
+and the interpolation deduction $.000350$ from
+Appendix~\ref{app:cycle}.
+The table gives a common box for all six arms if $d$ is at least
+the entry in the first column. The upper bound on $M$ is $2.456$.
+The last three columns specify separate single weights to exclude
+low valleys, high valleys and low peaks, respectively.
+\begin{equation}\label{eq:boxes}
+\begin{array}{c|ccc|ccc}
+ d_{\min}&m_{\min}&m_{\max}&M_{\min}
+    &r_8&r_7&r_{8.5}\\\hline
+ .078&.954&1.858&1.944&-&-&-\\
+ .198&.954&1.794&1.944&-&1.350&-\\
+ .358&.954&1.774&1.944&-&1.350&-\\
+ .558&.990&1.750&1.944&.310&1.350&-\\
+ .678&1.030&1.735&1.944&.320&1.350&-\\
+ .818&1.090&1.730&1.944&.330&1.350&-\\
+ .898&1.110&1.730&1.944&.330&1.350&-\\
+ .958&1.150&1.710&1.980&.340&1.350&.700\\
+ 1.000&1.180&1.700&2.000&.350&1.350&.700\\
+ 1.100&1.235&1.655&2.070& *&*&*\\
+ 1.140&1.260&1.640&2.100& *&*&*
+\end{array}
+\end{equation}
+For the starred entries the program takes the minimum over its
+single weights at each cell. The possible nonzero weights in
+thousandths are
+\[
+\begin{gathered}
+ 250,275,300,320,330,340,350,360,370,380,390,400,425,450,475,500,\\
+ 550,600,650,700,750,800,850,900,950,1000,1030,1100,1200,1300,1350,1360.
+\end{gathered}
+\]
+We stop at $1030$ for $r_{8.5}$ and $1100$ for $r_8$.
+The largest upper bounds
+in the three discarded regions, rounded upwards, are
+\[
+ (1.092932,1.097214,1.099949),\qquad
+ (1.134910,1.134292,1.130621).
+\]
+Each is strictly below $d_{\min}$,
+contradicting $d\le D$ in the discarded region.
+
+\subsection{One common choice of boundary data}
+The six fields must agree on common rays. The row number in
+\eqref{eq:shortrows} or \eqref{eq:longrows} selects one column of
+Appendix~\ref{app:templates} for the whole cycle. Divide the entry
+at index $i$ by $10^6$ to get $X_i$, taking omitted entries to be zero.
+In
+\eqref{sm:F}--\eqref{sm:J} take $(k,c,\alpha)=(X_0,X_1,X_2)$ and
+\[
+ a_n(m)=X_{2+n}+(m-1.4)X_{6+n},\quad
+ b_n(M)=X_{10+n}+(M-2.2)X_{14+n}\qquad(1\le n\le4).
+\]
+For $0\le i<6$ use $\tau_i=X_{19+i}$, $p_i=X_{25+i}$ and
+\[
+ \phi_i(s)=X_{31+i}z_i+X_{37+i}z_i^2,\qquad
+ z_i=\begin{cases}s-1.45&i\ \text{even},\\ s-2.3&i\ \text{odd}.\end{cases}
+\]
+For each box in $(m,M,\delta)$ on one arm, the program proposes
+five Bernstein coefficients of $g$ in \eqref{sm:lengthprice}.
+At the center of the box it fits the three complex coefficients
+$f,j_*,h_*$ in \eqref{sm:F} by maximizing a sampled lower estimate
+of the sector contribution. These local choices preserve the traces
+and cancellations. The verifier then fixes the entire tuple for the
+box and checks the lower bound over all its angular intervals.
+The interval tests of Appendix~\ref{app:cubic} give the following
+bounds, with one rounding allowance per arm. If the table entry is
+$b_j$, the certified inequality is $J'_j>b_j-10^{-5}$.
+
+\paragraph{When $.078\le d\le.818$.} In rows 0--3 we have
+$\tau_i=p_i=0$ and $\phi_i\equiv0$ for every $i$, hence $J'_j=J_j$. For $d\in[l,u]$ the short bound holds for
+$\delta_j\in[0,l]$ and the long one for $\delta_j\in[l,u]$.
+\begin{equation}\label{eq:shortrows}
+\begin{array}{c|c|rr}
+  [l,u]&\text{row}&\text{short}&\text{long}\\\hline
+ {}[.078,.198]&0&-.0118&.060\\
+ {}[.198,.358]&1&-.012&.061\\
+ {}[.358,.558]&2&-.019&.096\\
+ {}[.558,.678]&3&-.026&.131\\
+ {}[.678,.818]&3&-.026&.131
+\end{array}
+\end{equation}
+The fifth line reuses both bounds in the fourth through $.678$,
+since \eqref{eq:boxes} narrows and row 3 is unchanged.
+At least one arm has the long bound. Five short bounds and one
+long bound sum to at least $.001$ before the deductions.
+For example, the first row gives $.060-5(.0118)=.001$.
+
+\paragraph{When $.818\le d<1.188$.}
+Here $2d>D$. Hence only arm 0 attains $d$, and for $d\in[l,u]$,
+\[
+ \delta_0\in[l,u],\qquad
+ 0\le\delta_j\le D-d<1.188-l\quad(j\ne0).
+\]
+\begin{equation}\label{eq:longrows}
+\begin{array}{c|c|rrrrrr}
+ [l,u]&\text{row}&0&1&2&3&4&5\\\hline
+ {}[.818,.958]&4&.469&-.024&-.231&-.023&-.110&-.080\\
+ {}[.958,1.000]&5&.481&-.025&-.211&-.078&-.094&-.072\\
+ {}[1.000,1.100]&6& *&-.052&-.183&-.064&-.0855&*\\
+ {}[1.100,1.140]&7&.816&-.347&-.206&-.240&-.272&.250\\
+ {}[1.140,1.188]&8&.691&-.271&-.160&-.210&-.227&.178
+\end{array}
+\end{equation}
+For row 4 split the marked arm at $.898$ using the two corresponding
+endpoint ranges. For row 6 the two starred entries share the valley
+on ray 0. Choose the same column for both entries in the table below,
+where the headings are successive lower endpoints and the final upper
+endpoint is $1.70$.
+\[
+\begin{array}{c|rrrrrrrr}
+ m&1.18&1.48&1.50&1.52&1.54&1.56&1.58&1.60\\\hline
+ J'_0&.472&.465&.462&.459&.4555&.452&.448&.445\\
+ J'_5&-.086&-.080&-.077&-.074&-.0705&-.067&-.0625&-.059
+\end{array}
+\]
+In row 6 the two thresholds sum to at least $.385$ and the
+other four to $-.3845$. The other rows of \eqref{eq:longrows} each
+sum to $.001$. Consequently the verified bounds give
+\begin{equation}\label{eq:margin}
+          \sum_{j=0}^5 J'_j>.0005-6\cdot10^{-5}=.00044>0 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Normalize $P=4\pi$ and suppose $\mu_1\ge1$.
+In the six-arm case with $d\ge.078$, \eqref{sm:global},
+\eqref{eq:phiprime} and \eqref{eq:margin} give
+$0\ge J_\Omega(F)\ge\sum J'_j>0$. Section~\ref{sec:weak}
+excludes the inserted peak. Of the cases in \eqref{eq:active}
+only the model data of Sections~\ref{sec:four} and~\ref{sec:small}
+remain, with every $\delta=0$.
+
+Each arm is therefore a straight half-side. At each valley the two
+half-sides lie on the same support line. The peaks have equal radii
+and successive peak rays are separated by $\pi/2$ or $2\pi/3$.
+This gives a square or an equilateral triangle, respectively.
+Both attain the bound by Section~\ref{sec:intro}. Scaling back
+proves the theorem.
+\end{proof}
+
+\appendix
+
+\section{Interval bounds for the support function}\label{app:geometry}
+The geometric reduction uses two finite calculations. First we
+bound the cost of one monotone run. Then we estimate the sum of
+the endpoint contributions around a cycle. The second calculation
+also gives the restricted radii in \eqref{eq:boxes}.
+
+\subsection{Bounds for one run}\label{app:run}
+In \path{geometry.py} we test \eqref{eq:rows} on
+$.79\le m\le M\le2.03$, with $M\le2.002$ in B and the two
+choices of $b_*$ in A. For $\mathcal P_0,\mathcal P_1$ we test
+$.955\le m\le M\le2.455$ with the restrictions on decreases
+in Section~\ref{sec:geometric-reduction}. We use $r=m/M$ and
+$y=\sqrt{1-r^2}$ as in \eqref{eq:pure-support-cost}.
+For $r\ge.38$ the expansion of $\arccos r/y$ in $1-r$ starts at
+$c_0=1$ and has $c_j=jc_{j-1}/(2j+1)$ by differentiation.
+Since $0<c_j\le2^{-j}$, the tail after degree 59 is at most
+$2^{-59}(1-r)^{60}<2\cdot10^{-18}$. The program rounds outwards at scale $10^{18}$ and checks
+\eqref{eq:speed} on intervals of length $.0001$.
+For a single run the shifts in $B+j_0$ are $0$ for sign checks,
+$\pi/2$ for the lower bound in A and B, and $-\pi/5$ for the
+crossing rectangle in C. For $r<1$ the program bisects in $(M,r)$, restricting $rM$ to
+its stated range, and tests \eqref{eq:pure-support-cost} plus $j_0/y$
+by direct interval evaluation or a first-order mean value bound.
+The series has positive coefficients in $1-r$, so the derivative
+with respect to $r$ increases from $-1$ at $0$ to $-1/3$ at $1$.
+When $j_0>0$, the value of $j_0/y$ at the left endpoint is a
+lower bound throughout the interval. At $r=1$ we use the continuous limit for $B/y$.
+The resulting zero-length piece has cost zero.
+
+\subsection{Interpolation and summation over a cycle}\label{app:cycle}
+The lower bounds for \eqref{eq:node} use the following interpolation
+estimate. Let $f''\le C$ on $[a,b]$, where $C\ge0$, and let $L$ be the
+linear interpolant at the endpoints. Concavity of $f(x)-Cx^2/2$ gives
+\[
+ f(x)\ge L(x)-\tfrac C2(x-a)(b-x)\ge L(x)-C(b-a)^2/8 .
+\]
+Applying this in each variable bounds a function on a rectangle from
+below by the least corner value minus the two deductions.
+We use closed cells of width $.001$ over
+$[.954,1.858]\times[1.944,2.456]$, extending the second interval
+down to $1.780$ for the inserted peak. In this extension we keep a
+cell if $M_{\rm hi}\ge1.944$ or $m_{\rm lo}\le.94M_{\rm hi}$,
+where the subscripts denote the upper and lower endpoints.
+In particular the whole strip $1.943\le M\le1.944$ is retained.
+Write $I_F=m\ell A_0$, where
+\[
+ A_0=\sum_{j=0}^4\frac{f_j}{2j+2}\sum_{b=0}^j
+ \binom jb\frac{m^{2j-2b}\ell^{2b}}{2b+1},\qquad F(q)=\sum f_jq^j .
+\]
+Only the leading $\ell$ requires a square root.
+At the nodes we bound $t$ below by $\ell/M$ times the degree-25 truncation
+of the series for $\arccos r/y$ in Appendix~\ref{app:run}. We round down at
+scale $10^{10}$, choosing the integer square root enclosure according
+to the sign of the multiplier. In \eqref{eq:node} we use the upper bounds
+$.7853981634,1.0471975512$ for $\pi/4,\pi/3$.
+
+For either variable $z\in\{m,M\}$ we have $|\ell_z|<3.5$,
+$|\ell_{zz}|<21$, $t_{zz}<0$ on retained cells.
+Indeed $\ell_{mm}=-M^2/\ell^3$, $\ell_{MM}=-m^2/\ell^3$,
+$t_{mm}=-m/\ell^3$ and $t_{MM}=t_{mm}-m/(M^2\ell)$.
+For $b(q)=\sum f_jq^j/(2j+2)$ the bounds
+$|b|<5, |b'|<3, |b''|<1$ on $[.90,6.05]$ follow by interval
+evaluation in steps of $.01$.
+Writing $A_0=\int_0^1 b((1-u^2)m^2+u^2M^2)\dd u$ gives
+$|(A_0)_z|<15$, $|(A_0)_{zz}|<31$.
+Writing $\beta=\sum r_k$, $\kappa=\sum kr_k$, we obtain
+\[
+ p_{zz}\le21(1.86\cdot5\beta+\kappa)+
+ 7\beta(5+1.86\cdot15)+2.46\beta(30+1.86\cdot31).
+\]
+For a peak cell $j$ and a valley cell $i$, let $P_{ji}$ be the
+least of the four corner lower bounds minus $2C(.001)^2/8$.
+The two applications use the following upper bounds.
+\[
+ \begin{array}{l|rr|rr}
+ &\beta&\kappa&C&2C(.001)^2/8\\\hline
+ \text{Section~\ref{sec:budgets}}&1.2&10&1100&.000275\\
+ \text{Section~\ref{sm:endpoint}}&1.6&13&1400&.000350
+ \end{array}
+\]
+
+\paragraph{Summing around the cycle.}
+We fix an interval for the largest valley radius and mark a valley
+attaining it. All other valley cells are restricted to heights below
+its upper end.
+Minimizing $P_{ji}+P_{jk}$ over the same peak cell $j$ bounds
+the cost from valley $i$ to valley $k$.
+Each path from the marked valley to the opposite contact has
+$n/2$ arms. In an eight-arm cycle it visits two peaks, sharing
+the intermediate valley between the two pairs of arms. An inserted
+peak can occupy either peak position on one path. In a six-arm cycle
+the path consists of one such pair and one final arm.
+More precisely, let $H$ be the set of marked valley cells and $V$
+the allowed valley cells. For an intermediate valley $i$ put
+\[
+ A_i=\min_{j,\,h\in H}(P_{jh}+P_{ji}),\quad
+ B_i=\min_{j,\,k\in V}(P_{ji}+P_{jk}),\quad C_i=\min_j P_{ji},
+\]
+where $j$ ranges over ordinary peaks. The two paths together cost
+at least $2\min_{i\in V}(A_i+B_i)$ for eight ordinary arms and
+$2\min_{i\in V}(A_i+C_i)$ for six arms. These bounds allow each
+path to choose its own end cells. With one inserted peak the bound is
+\[
+ \min_{i\in V}(A_i+B_i)+
+ \min_{i\in V}\min\{A_i^++B_i,A_i+B_i^+\},
+\]
+where the superscript $+$ extends the peak range down to $1.780$,
+subject to the cell restriction above. Enlarging the allowed sets can
+only decrease a minimum.
+To bound the smallest valley radius, we mark a smallest valley
+and allow the others their full ranges.
+
+In \path{geometry.py} the weights and radii are in thousandths.
+We form the moment numerators with arbitrary precision.
+In \eqref{eq:node} the node values of $I_F$ have modulus below $50$,
+while $\ell<2.46$, $t<1.2$ and $2\pi/n<1.05$. The coefficient
+$2\kappa+\nu$ of $t$ is at most $21$ or $27$, respectively,
+in the two applications. Allowing $.001$ for the interpolation
+deduction and rounding, the sums at scale $10^{16}$ fit in signed
+64-bit integers since
+\begin{align*}
+ 8(1.2\cdot50+10\cdot2.46+21\cdot1.2+1.05+.001)&<922,\\
+ 6(1.6\cdot50+13\cdot2.5+27\cdot1.2+1.05+.001)&<922 .
+\end{align*}
+
+\subsection{Weights for the excess bounds}
+For each interval $[l,u]$ of the largest valley radius, the three
+pairs $(r_7,r_{8.5})$ below correspond in order to the first three
+lines of \eqref{eq:budgets}. All entries are in thousandths. The
+listed weights give $\nu=1-\sum_k c_kr_k$ in \eqref{eq:node}.
+\[
+\begin{array}{rr|rr|rr|rr}
+l&u&r_7&r_{8.5}&r_7&r_{8.5}&r_7&r_{8.5}\\\hline
+954&1550&0&274&0&328&0&291\\
+1550&1600&0&365&8&373&53&298\\
+1600&1630&0&389&79&358&148&261\\
+1630&1640&18&392&133&344&219&234\\
+1640&1646&44&384&164&338&251&220\\
+1646&1652&69&376&197&330&275&209\\
+1652&1658&94&367&227&323&296&200\\
+1658&1664&119&359&258&317&322&188\\
+1664&1670&150&347&285&313&345&178\\
+1670&1676&179&335&326&301&326&195\\
+1676&1682&212&322&263&349&352&181\\
+1682&1688&239&311&293&336&374&169\\
+1688&1694&273&295&320&324&392&159\\
+1694&1700&307&280&363&302&414&146\\
+1700&1706&338&267&399&285&434&136\\
+1706&1712&370&252&444&262&456&123\\
+1712&1718&403&237&490&238&475&113\\
+1718&1724&433&223&526&219&492&103\\
+1724&1730&462&211&558&203&516&88\\
+1730&1736&489&198&589&188&530&81\\
+1736&1742&521&183&616&175&551&68\\
+1742&1748&543&175&650&157&564&60\\
+1748&1750&556&170&664&152&572&57\\
+1750&1770&628&135&693&137&591&45\\
+1770&1800&733&93&742&119&611&39\\
+1800&1820&581&236&660&195&494&140\\
+1820&1840&523&330&523&330&486&181\\
+1840&1858&622&361&622&361&565&180
+\end{array}
+\]
+For the last line of \eqref{eq:budgets}, the only weight is $r_8$,
+again in thousandths.
+\[
+\begin{array}{rrr|rrr}
+l&u&r_8&l&u&r_8\\\hline
+954&1550&344&1680&1720&510\\
+1550&1600&356&1720&1760&600\\
+1600&1640&390&1760&1800&750\\
+1640&1680&455&1800&1858&780
+\end{array}
+\]
+\section{The transported fields and their verification}\label{app:models}
+We give the coefficients of the fields in Section~\ref{sec:models}
+and the interval tests for their contributions in \eqref{eq:transplant}.
+
+\subsection{Coefficients on the comparison triangles}\label{app:coeff}
+To determine the constant terms of $b_L,b_H$ we impose $D_0=0$
+at the unmodified model fields, using $\gamma=C=0$ for the square. Indeed, if $Z=\int_\Delta(U-\alpha X)$ there,
+then $Z+i(b_L-b_He^{i\tau})=0$ gives
+\[
+ b_H=-\Re Z/\sin\tau,\qquad b_L=b_H\cos\tau-\Im Z .
+\]
+Integrating the fields at the model radii gives
+\[
+ \int_\Delta X=\frac{m\ell}{6}(2m+i\ell),\qquad
+ \int_\Delta U=
+ \begin{cases}
+ 1+i(h-1)&\text{square},\\
+ 4\pi/9-1/\sqrt3+i&\text{equilateral triangle}.
+ \end{cases}
+\]
+
+\paragraph{Square.}
+In \eqref{eq:squareprofile} we use
+\begin{align*}
+ P_1(\xi)&=.861\xi+.667\xi^2-.749\xi^3,\\
+ P_2(w)&=.745w+2.53w^2-1.935w^3,\\
+ L_1&=(.443-1.727i,-.563+1.395i,-.931+1.033i),\\
+ L_2&=(-.365+2.001i,.544-1.425i,1.107-.973i).
+\end{align*}
+Define $b_L=-A_0-B_0+.586p$, $b_H=-\sqrt2A_0-.092q$ and
+\begin{gather*}
+ \alpha=.749,\qquad A_0=1-\alpha h^3/3,\qquad B_0=h-1-\alpha h^3/6,\\
+ D_0=m\ell\left(\int_{\mathcal T}U^{(\gamma)}-\tfrac\alpha6(2m+i\ell)\right)
+ +i(b_L-b_H\zeta).
+\end{gather*}
+For this field the term $\Pi$ in \eqref{eq:transplant} is
+\begin{align*}
+\Pi_{\gamma}={}&m\ell\int_{\mathcal T}|U^{(\gamma)}|^2-
+ \frac{\ell}{m}\int_{\mathcal T}|\partial_uU^{(\gamma)}|^2-
+ \frac{m}{\ell}\int_{\mathcal T}|\partial_wU^{(\gamma)}|^2
+ -\frac{2|D_0|^2}{m\ell}\\
+ &-h\ell+(1+h^2)(t-\pi/4)+h^2.
+\end{align*}
+
+\paragraph{Inserted peak.}
+For the two arms in Section~\ref{sec:weak} we use the square coefficients.
+We set $\gamma=C=0$ and add
+\begin{align*}
+ &\zeta[-.04w+(.50-2q_c)w^2+(-.33+1.2q_c)w^3]\\
+ &\quad+\xi w[-.40+1.30p_c+.80q_c+i(.31+2.50p_c-2.20q_c)]\\
+ &\quad+\xi w^2[.52-2p_c-.90q_c+i(-.26-2.50p_c+2.20q_c)]\\
+ &\quad+\xi^2w[.53-1.25p_c-1.40q_c+i(-.13-1.50p_c+1.30q_c)] ,
+\end{align*}
+where $p_c$ is as in Section~\ref{sec:weak} and $q_c=M-1.85$. We add $-.08+.185q_c$ to $b_H$ on both incident arms.
+
+\paragraph{Equilateral triangle.}
+In \eqref{eq:triangleprofile} we use
+\begin{align*}
+ P_1(\xi)&=1.230\xi+.827\xi^2-.960\xi^3,\\
+ P_2(w)&=3.112w-2.663w^2+1.086w^3,\\
+ L_1&=(2.991-4.208i,-4.482+6.130i,-3.740+.290i),\\
+ L_2&=(-1.893-3.646i,2.129+5.816i,.972+.213i).
+\end{align*}
+For the mean correction take $\alpha=1.189$ and
+\begin{gather*}
+ Z=4\pi/9-1/\sqrt3+i-\alpha h^3(1/\sqrt3+i/2),\\
+ b_L=-\Im Z-\Re Z/\sqrt3+.446p,\qquad b_H=-2\Re Z/\sqrt3-.084q .
+\end{gather*}
+
+\subsection{Positivity at and near the model radii}\label{app:positive}
+To prove \eqref{eq:clip} and the first inequality of \eqref{eq:triangle}
+we clear denominators after a half-angle substitution. Put
+\[
+ z_0=\tan(t/2),\quad a_0=\tan(\tau/2),\quad d_0=1+z_0^2,\quad
+ C_0=1-z_0^2,\quad S_0=2z_0 .
+\]
+Then $(m,\ell)=M(C_0,S_0)/d_0$. For the square we use the rectangle
+in \eqref{eq:clip}. For \eqref{eq:triangle} we start with
+$[.151,.67]\times[1.9449,2.455]$ and retain every box meeting
+$.79g\le m\le1.535g$. The program uses the slightly wider limits
+$.789999g,1.5350001g$ when discarding boxes.
+
+The half-angle substitution gives
+$t-\tau=2\Im\log((1+iz_0)/(1+ia_0))$, with the principal logarithm.
+Since $2k-c>0$, we use the lower bound
+\[
+ 2\Im\sum_{j=1}^5\frac{(-1)^{j+1}}{j}
+ \left(\frac{(a_0+i)(z_0-a_0)}{1+a_0^2}\right)^j
+                         -\tfrac12(z_0-a_0)^6 .
+\]
+Indeed the absolute tail of the logarithm divided by $|z_0-a_0|^6$
+is at most
+$2/[6(1+a_0^2)^3(1-|z_0-a_0|/\sqrt{1+a_0^2})]<1/2$
+on the respective intervals. Multiplication by $m\ell d_0^8$
+gives a polynomial of bidegree at most $(21,6)$.
+We denote the resulting polynomial for the triangle by
+$P_*$, so $P_*\le m\ell d_0^8 A_*$.
+
+The basis consists of
+$\xi,\xi^2,\xi^3,w,w^2,w^3,\xi w,\xi w^2,\xi^2w$
+and two model functions. These are $\sin(hu),\sin(hw)$ for the
+square and $\Re U_0,\Im U_0$ for the triangle. The three phases
+in $U_0$ are $\psi+\varphi,\psi-\varphi,-2\psi$, with coefficients
+$\frac23 e^{-i\pi/3},\frac23 e^{i\pi/3},-\frac23$.
+We truncate the phase exponentials in total degree, differentiate
+the resulting polynomials for the derivative entries, and integrate
+products of these polynomials using
+$\int_{\mathcal T}u^i w^j=1/[(j+1)(i+j+2)]$.
+For the means and the Gram matrices of the basis and its two
+derivatives we use degree 35 with entrywise error $10^{-31}$ for the
+square and degree 23 with error $10^{-11}$ for the triangle.
+The corresponding tail bounds are
+$1.571^{37}/36!<10^{-33}$ and
+$3\sum_{j\ge24}j(2.095)^j/j!<10^{-14}$.
+These bounds also cover the undifferentiated tails. The basis
+functions and their first derivatives are bounded by $5$. For a
+tail bound $\epsilon$ the corresponding product error is at most
+$(10+\epsilon)\epsilon$ before integration over $|\mathcal T|=1/2$.
+Translate the lower polynomial to the model point
+$(a_0,M_{\rm model})$. The logarithm replacement agrees to first
+order there, and the quadratic penalty in $A_*$ has zero differential.
+By Section~\ref{sec:bern} the exact constant and linear coefficients
+of this translated polynomial vanish. We use zeros for these and
+intervals for the other coefficients. For displacements $(x,y)$, we distribute each monomial
+$x^i y^j$ of degree $n=i+j\ge2$ among
+$x^2 A+2xy B+y^2 C$ in proportions
+$i(i-1),2ij,j(j-1)$ divided by $n(n-1)$.
+We bisect until either all tensor Bernstein coefficients are positive
+or interval evaluation gives $A>0$, $AC-B^2>0$.
+The counts for these alternatives are $(20,1)$ in \path{square.py}
+and $(8,1)$ in \path{triangle.py}.
+
+\subsection{Densities on the curved arms}\label{app:density}
+To test the pointwise bounds on $\mathcal L$ in
+Sections~\ref{sec:four}--\ref{sec:small}, we parametrize each ray by $\sigma=r/R$, $u=\sigma$, $w=\sigma y$ with
+$y=\tan s/\tan t$. In computing $U_s$ at fixed $r$, use
+\[
+ U_s=-\sigma y\tan t\,U_u+\sigma\cot t\,U_w,\qquad
+ U_\sigma=U_u+yU_w .
+\]
+Thus the kinetic terms in $\mathcal L$ integrate with weights
+$\sigma,1/\sigma,1/\sigma$ for $|U_\sigma|^2,|U|^2,|U_s-iU|^2$.
+The apparent singularity cancels since $U=O(\sigma)$.
+In $V$ the substitution uses $R^2\dd s=m\ell\dd y$.
+To use \eqref{eq:slope} we bound $z$ above by $\arctan Q$, with
+$Q$ as follows for the square.
+\[
+\begin{array}{c|ccc}
+ \text{ordinary peak}&z\le.118&z\le.239&z\le.365\\\hline
+ Q&.119&.244&.383\\
+ \text{tested density threshold}&.190002&.100002&-.029998
+\end{array}
+\]
+For an inserted peak we use $Q=.383$ and threshold $.080005$.
+For the triangle $Q=.0782$ suffices for $z\le.078$. These tangent
+bounds follow from the alternating sine and cosine series.
+
+Put $T_0=\tan t$ and $Y_0=yT_0=\tan s$. Evaluating the quotient
+in \eqref{eq:slope} at $z=\arctan Q$ gives
+\[
+ \frac{(T_0-Y_0)(Y_0-Q)-(\sqrt{1+Q^2}-1)(1+Y_0^2)}
+ {Y_0\{T_0-Y_0+Q(1+T_0Y_0)\}} .
+\]
+Let $v_-$ be the larger of $-1$ and an interval lower bound for
+this quotient. On boxes meeting $y=0$ we take $v_-=-1$.
+Since $\chi$ decreases weakly in $v$, we bound $\chi/m$ above by
+evaluating
+\[
+ 1+\frac{a(1-v_-)}
+ {\sqrt{(1+a)(1+a v_-^2)}+1+a v_-}
+\]
+at the upper bound for $a=Y_0^2$. This is \eqref{eq:radialcost}
+after rationalization and is increasing weakly in $a$, as one sees
+by dividing numerator and denominator by $a>0$. Denote the resulting
+upper bound by $H_+$.
+
+For the square fields we test $D_*(\mathcal L-b)$, where $b$ is
+the indicated density threshold and $D_*=R^2d_0^9 C_0^2 S_0^2$.
+For the triangle we test the following lower bound for
+$M^2D_*(A_*+.078\mathcal L)$,
+\[
+ R^2d_0^3 C_0 S_0 P_*+.078M^2D_*\mathcal L .
+\]
+Here $m\ell=M^2C_0S_0/d_0^2$. In both tests the variables are
+$(z_0,M,y)$ with $0\le y\le1$.
+For ordinary peaks take $1.09\le m\le1.857$, $1.944\le M\le2.455$.
+The cases $C=1,0$ use overlapping $z_0$ intervals
+$[.151,.236068]$ and $[.236067,.622]$ at $\tan t=1/2$.
+For the inserted peak take $1.780\le M\le1.946$,
+$1.09\le m\le1.857$, $m/M\le.94$, $z_0\in[.175,.532]$
+and split at both clipping points of $m$.
+For the triangle take $z_0\in[.151,.67]$,
+$1.9449\le M\le2.455$ and $.955\le m\le1.857$.
+After Taylor truncation write the test polynomial as
+$A_1+vB_1+(\chi/m)C_1$. By the formula for $\mathcal L$,
+$B_1\ge0$ and $C_1\le0$ pointwise.
+For every tensor Bernstein index $i$ we require
+\[
+ \underline{(A_1)}_i+|v_-|\,
+ \underline{(\operatorname{sgn}(v_-)B_1)}_i+
+ H_+\underline{(C_1)}_i
+ >
+ \begin{cases}
+ 0&\text{square or inserted peak},\\
+ .0015&\text{triangle}.
+ \end{cases}
+\]
+We round the four coefficient arrays for $A_1,B_1,-B_1,C_1$
+down separately. This gives a lower bound for the middle term even
+when $v_-<0$. The step is $10^{-5}$ for both square fields and
+$1/60000$ for the triangular field. On the corresponding grid we
+round $v_-$ down and $H_+$ up. If the test fails we bisect by the
+midpoint Bernstein recursion, rounding down after each split.
+We discard only boxes disjoint from the admissible set.
+
+\paragraph{Truncation errors.}
+In the square and inserted fields truncate the sines at degree 15.
+In the triangle use degree 17 in the real phases, whose moduli are
+at most $2.095\sigma$. The three amplitudes sum in modulus to $2$,
+and $\|R_\zeta\|\le\sqrt{1+(5-4\cos t)/3}<1.49$.
+Taylor's formula bounds the omitted terms as follows.
+\[
+\begin{array}{c|cc}
+ &|\Delta U|/\sigma &\max(|\Delta U_u|,|\Delta U_w|)\\\hline
+ \text{square or inserted}&2.5\cdot10^{-11}&4\cdot10^{-10}\\
+ \text{triangle}&4\cdot10^{-10}&7\cdot10^{-9}
+\end{array}
+\]
+For example the first column is bounded by
+$3.5(1.571)^{17}/17!$ and $4(2.095)^{18}/18!$.
+For the admissible data $R\in[.955,2.455]$, $\tan t+\cot t<4$.
+Summing the absolute contributions in the profiles, using
+$\xi w\le\sigma^2/4$ and the first derivatives of the three
+mixed monomials bounded by one, gives $|U|\le24\sigma$ and
+$|U_u|,|U_w|\le60$ for both the exact and truncated fields.
+Consequently $|U_\sigma|\le120$, $|U_s-iU|\le264\sigma$,
+and $|B|+|V|<125$ by integration.
+If the two error entries are $a,b$, the density error is at most
+\[
+ 6.03\cdot12a+24a+240b+264(4b+a)
+ +\frac{4\cdot125}{.955^2}\frac{2.2\cdot6.03}{3}a .
+\]
+The bound is below $10^{-6}$ for the four-peak tests and below $1.4\cdot10^{-5}$ for the triangle.
+In the triangle case $.078M^2D_*<82$ since $C_0^2S_0^2\le16/27$, so the error remains
+below $.0015$ after clearing.
+
+\paragraph{Coverage and interpolation.}
+The 54 ordinary density tests in \path{density.py} and the three
+inserted tests in \path{weak.py} verify the thresholds above.
+The joint inequality in \path{triangle.py} uses 1109 positive leaves
+and 31 excluded leaves. The fixed-point routines in \path{fixed.py}
+use scale $10^{52}$ before conversion to Bernstein arrays.
+For the four-peak minima, \path{cycles.py} and \path{inserted.py}
+propagate values and first two derivatives by interval arithmetic
+at scale $10^7$. The pure second derivatives of the contributions
+of $B_7,B_{8.5}$ are bounded above by 26 for ordinary and 30 for
+inserted cells, and those of $-t$ by 11.
+In Section~\ref{sec:weak} we use $30$ for both types of peak.
+For two-sided bounds on $t$ write $z=1-m/M$. The series coefficients
+$c_j$ of Appendix~\ref{app:run} satisfy $0<c_j\le2^{-j}$.
+Thus after degree 27 the remaining factor of $z^{28}$ lies in
+$[0,2^{-27}]\subset[0,10^{-7}]$. We use this interval as the
+initial value in Horner's rule and multiply by $\ell/M$.
+In the curvature tests $t$ occurs linearly with constant multiplier,
+so only its second derivatives enter the curvature bound.
+
+For the density estimates the programs bound the absolute values
+of the initial integers
+before converting them to signed 64-bit arrays and check the products
+before subdivision.
+For midpoint subdivisions each row sum of the integer binomial matrix
+is at most $2^d$ in degree $d$. Multiplication by the largest absolute
+input coefficient bounds every partial sum. The bounds for the ordinary,
+inserted and triangular density tests are below $7.04\cdot10^{17}$,
+$1.24\cdot10^{18}$ and $4.53\cdot10^{18}$, respectively, all below
+$2^{63}-1$. Midpoint averaging preserves the integer range after
+rounding down.
+
+\section{Interval bounds for the cubic fields}\label{app:cubic}
+The estimates for the six arms use the same construction on each
+box of endpoint radii and angular excesses. We bound the three
+terms of \eqref{sm:estimate} after the improvement \eqref{eq:fg-gap},
+including the endpoint correction $\Psi_j$ in the reference term.
+
+\subsection{The missing region and the reference integral}
+We use a rectangular subdivision for \eqref{eq:fg-low}. Let $N$
+be the number of angular intervals used for the cap.
+We first test whether the positive part vanishes on 12 angular
+intervals with the full radial range. Otherwise the grid in
+$(q,\tau)$ is $24\times4$ for $N\le48$ and $32\times6$ for $N>48$.
+In the affine bounds of Appendix~\ref{app:affine}, the fourth
+coordinate represents $q$. We enclose $\tau$
+by its midpoint plus an interval error equal to its half-width
+with rounding allowance. Put
+$H_-=\Phi(X)+\epsilon|W(X)|^2-2k/m$ in \eqref{eq:fg-low}.
+If its upper bound is nonpositive the rectangle contributes zero.
+Otherwise we enclose $\max(0,\sup_{\rm box}a r H_-)$ from above. We multiply the resulting sum by the common
+rectangle area and by the affine enclosure of $\delta$.
+This yields an upper estimate of $\mathcal E_-$ with an affine
+dependence on the outer variables.
+
+\paragraph{Reference integral.}
+On the two triangles of $T_*$ we use
+$X=x((1-v')V+v'E)$, $0\le x,v'\le1$, with $V=m$ or $Z$.
+The absolute Jacobian determinants are $m u x$ and $m(\ell+u)x$.
+After including the Jacobian, each integrand is a polynomial of
+degree at most seven in each variable, so the $4$-by-$4$ Gauss--Legendre rule is
+exact. On $[0,1]$ its nodes are
+$(1\pm\sqrt{(3\pm2\sqrt{6/5})/7})/2$, with weights
+$(18\mp\sqrt{30})/72$ corresponding to the inner sign.
+
+\subsection{Minimization on each cap ray}
+To bound the last integral of \eqref{sm:estimate}, put
+$x=\tan(\beta/2)/\tan(t/2)$ and take $g$ to be a degree-four
+Bernstein polynomial in $x$ with coefficients checked to lie in
+$[0,k/m]$ throughout the box. In \eqref{sm:lengthprice},
+\[
+ \frac{d\beta}{dx}=\frac{2\tan(t/2)}{1+x^2\tan^2(t/2)},\qquad
+ g'(\beta)=\frac{dg/dx}{d\beta/dx}.
+\]
+We partition $[0,1]$ into the intervals
+$[1-(i+1)^2/N^2,1-i^2/N^2]$, $0\le i<N$. On each interval we choose
+one of the two valid slopes \eqref{sm:secant}, and a constant
+$R\ge R_\beta$. An alternative expression for the line intersection is
+\[
+ \frac{m-M\cos\omega}{\sin(\omega-\beta)}
+   =(\ell+mw)\frac{1+b_0^2}{1-b_0w}\frac{w}{b_0+w}.
+\]
+For $w_{\max}>0$ the factor $w/(b_0+w)$ is bounded above by
+$w_{\max}/(w_{\max}+\max(0,b_{0,\min}))$, even on a cell touching
+$w=b_0=0$. On such a cell this upper bound is one. We retain the circle bound
+$2M\sin\beta$ whenever a line bound has an uncertain denominator.
+The isolated point $\delta=0,\beta=t$ has zero angular measure.
+With \(r=Ry'\), the extra term before clearing denominators is
+\[
+ \frac{(k-mg)R^2}{2(h_\beta+m)(\ell+R\lambda_+)}
+ \bigl[2(y_0+\lambda\ell)(y')^2-(1-\lambda^2)R(y')^3\bigr].
+\]
+The two degree-eight Bernstein multipliers for coefficient \(i\)
+are \(i(i-1)/56\) and \(i(i-1)(i-2)/336\). Along the ray $F$ has degree at most three, $\nabla F$ at most two.
+Use the endpoints and the two endpoint derivatives for the cubic,
+and the endpoints and midpoint for each quadratic, elevated to
+degree three. In products the Bernstein factors of degrees $n,m'$
+and indices $a,b'$ have coefficient
+$\binom na\binom{m'}{b'}/\binom{n+m'}{a+b'}$ at $a+b'$.
+If $\Phi$ has degree-six coefficients $Z_i'$, then the degree-eight
+coefficients $Y_i$ of $\int_0^{y'} v'\Phi(Z_{Rv'})\,dv'$ satisfy
+\[
+ Y_0=Y_1=0,\qquad Y_{i+1}-Y_i=iZ'_{i-1}/56\quad(1\le i\le7).
+\]
+For $W$ use denominator $20$ and $1\le i\le4$. Restoring the radial
+factors $R^2$, adding the length terms, multiplying by $d\beta/dx$
+and clearing $G+R^2(y')^2/2$ gives a numerator of degree at most
+ten. The degree-ten denominator coefficients are
+$G+R^2i(i-1)/180>0$. After common midpoint subdivisions by de
+Casteljau's rule, the quotient on each piece is a convex combination
+of numerator-to-denominator coefficient ratios. We use their minimum over all pieces, including zero among the candidates.
+
+\subsection{Affine bounds and roundoff}\label{app:affine}
+On each box we use affine enclosures
+$a_c+\sum_{\nu=0}^3d_\nu z_\nu+[-e,e]$ with independent
+$z_\nu\in[-1,1]$ for $m,M,\delta,x$ respectively. For \eqref{eq:fg-low} the fourth variable parametrizes the angular
+coordinate $q$ of the missing region.
+We keep the linear part at the center. With
+$r_a=\sum|d_\nu|+e_a$, the product remainder is
+$|a_c|e_b+|b_c|e_a+r_ar_b$. For $1/a,\sqrt a$ add to the
+first-derivative error $|f'(a_c)|e_a$ the respective remainders
+$r_a^2/(a_c^2a_{\min})$ and $r_a^2/(8a_{\min}^{3/2})$.
+For $\arctan,\sin,\cos$ the quadratic remainder factors are
+$.33,.5,.5$. We lower each affine form by its own error radius.
+The minimum over these affine minorants of coefficient ratios is
+concave in the four variables. Thus its integral in $x$ is at least
+the interval length times the average of its two endpoint values.
+After adding over the intervals, the result plus the affine lower
+bound for $J'_*-\mathcal E_-$ is still concave in the three outer
+variables. Taking the minimum at their eight corners is therefore
+valid.
+
+\paragraph{Arithmetic errors.}
+The verification uses IEEE binary64, rounding each operation to
+nearest with ties to even. We require gradual underflow, sticky
+exception flags in each thread, and compilation preserving these
+semantics, with contraction and reassociation disabled. For each
+initial cube the program checks the rounding mode at entry and exit,
+clears the flags before the computation and rejects invalid operations,
+division by zero, overflow or underflow. In particular, tiny inexact
+results are excluded. Exact subnormal results introduce no error. Allow $5\cdot10^{-15}$ on inputs of modulus
+at most 40, including quadrature data, and an additional
+$2\cdot10^{-14}$ on box coordinates. Indeed $40\cdot2^{-53}<5\cdot10^{-15}$.
+For the coordinates one compares the two computed endpoints of
+each affine parametrization with the rational subdivision points.
+The absolute errors are below $2.2\cdot10^{-16}$ for the outer boxes
+and $1.4\cdot10^{-16}$ for the angular intervals. Linear interpolation
+then bounds the errors throughout each interval.
+
+\paragraph{Trigonometric functions.}
+Only $\delta$, $q\delta$ and $\min(q,1-q)\delta$ enter the sine
+and cosine series, all in $[0,1.188]$. For the larger angle $\omega$
+we use the addition formula. Put $z=x\ell/(M+m)$, where $x$ is the
+angular variable of the cap. Then
+\[
+ t=2\arctan\frac{\ell}{M+m},\qquad
+ n_\omega=\frac{m+i\ell}{M}e^{i\delta},\qquad
+ n_{\omega-\beta}=n_\omega\,\frac{(1-iz)^2}{1+z^2}.
+\]
+The argument $\ell/(M+m)=\sqrt{(M-m)/(M+m)}$ is below $.67$
+since $m\ge.954$ and $M\le2.456$. The program checks the argument
+at each center before evaluating a series.
+For $|x|<.72$ the arctangent
+series through degree 121 has error at most $.72^{123}/123$.
+For $|x|<1.5$ use sine and cosine through degrees 25 and 24 with
+error bounded by $1.5^{26}/26!$.
+For the center series and their derivative values a bound for
+Horner roundoff is $e^{1.5}\gamma_{400}<2.1\cdot10^{-13}$,
+where $\gamma_n=n2^{-53}/(1-n2^{-53})$. Indeed the sum of absolute
+terms is at most $e^{1.5}$ and each term passes through at most
+400 rounded operations. The verifier adds $3\cdot10^{-13}(1+r_a)$
+to cover both the constant and the linear term. For the derivative $1/(1+x^2)$ of the arctangent we use the
+reciprocal bound in the next paragraph.
+In \eqref{eq:fg-gap} the bounds $R,\lambda_+\le20$ allow absolute
+error $10^{-13}$ for their product.
+\paragraph{Local rounding bounds.}
+Write $l_a=\sum|d_\nu|$, $S(a)=|a_c|+l_a+e_a$ and
+$\epsilon_0=2\cdot10^{-14}$. The program evaluates upper bounds
+$\widehat r_a,\widehat M_a$ for $r_a,S(a)$ by multiplying the
+respective nonnegative sums by $1+\epsilon_0$ and adding
+$\epsilon_0$. Each term passes through fewer than 12 operations, and
+$\gamma_{12}<1.34\cdot10^{-15}$. Hence both bounds round outwards.
+For the two endpoints $a_c\pm\widehat r_a$ a further outward
+correction $\epsilon_0\widehat M_a$ covers the final operations.
+At a corner, the error in the signed sum
+$a_c-e_a+\sum d_\nu z_\nu$ is bounded in absolute value by
+$\gamma_{12}S(a)$. Subtracting $\epsilon_0(1+\widehat M_a)$
+therefore gives a lower bound even under cancellation.
+
+For a product $ab$ the absolute values of the terms in the constant
+and linear coefficients, together with the remainder, sum to
+\[
+ |a_cb_c|+|a_c|l_b+|b_c|l_a+|a_c|e_b+|b_c|e_a+r_ar_b=S(a)S(b).
+\]
+We add $\epsilon_0(1+S(a)S(b))$ to the remainder. For addition and
+multiplication by a binary scalar we add $\epsilon_0(1+S(u))$,
+where $u$ is the computed output before inflation. A single rounded
+sum differs from its exact value by at most
+$2^{-53}/(1-2^{-53})$ times its own magnitude. For reciprocals and
+square roots we use the upper radius and the positive lower endpoint
+already obtained, then add $\epsilon_0(1+\widehat M_u)$ as for the
+other nonlinear operations. For example, the reciprocal remainder
+uses $\widehat r_a^2/(a_c^2\,\widehat a_{\min})$ with the computed
+lower endpoint $\widehat a_{\min}$. Each term in these updates passes
+through fewer than 40 operations, counting the sums of at most four
+absolute coefficients, products, divisions, and the inflation itself.
+The resulting factor $\gamma_{40}/(1-\gamma_{40})<4.5\cdot10^{-15}$
+is smaller than $\epsilon_0$.
+
+For the alternative line intersection the computed denominator
+$1-b_{0,\max}w_{\max}$ must exceed $.01$. Its absolute error at
+the binary endpoints is below $3\cdot2^{-53}$, so the exact denominator
+there exceeds $.00999$. All other factors use nonnegative quantities.
+The relative error is at most $200\gamma_3+\gamma_{12}<7\cdot10^{-14}$,
+covered by adding $10^{-12}$ times one plus the computed magnitude.
+
+\paragraph{Summation over angles.}
+For outer corner $i$ let $C_i$ be the downward corrected corner value
+of $J'_*-\mathcal E_-$, using the upper estimate for $\mathcal E_-$.
+Thus $C_i\le B=\widehat M_{J'_*}$ since the deduction is nonnegative.
+Let $Z_i$ be the exact sum of the computed endpoint minima with weight
+$(2j+1)/(2N^2)$ at each end of angular interval $j$. Including zero
+as a candidate gives $Z_i\le0$. Write $T_i=C_i+Z_i$ and $U_i$ for
+its floating-point evaluation. For $N\le4096$ each term passes through
+fewer than $20000$ rounded operations, including multiplication by
+$2j+1$, two divisions by $N$ and the final sum. With
+$g=\gamma_{20000}<2.23\cdot10^{-12}$ we have
+\[
+ |U_i-T_i|\le g(|C_i|-Z_i)\le g(2B-T_i).
+\]
+Consequently $s_0=\min_i U_i$ gives
+$T_i\ge s_0-g(2B+|s_0|)/(1-g)$ at every corner.
+For the binary64 representation $\widehat b_j$ of a table entry $b_j$
+the acceptance test is
+\[
+             s_0-10^{-8}(1+|s_0|+B)>\widehat b_j.
+\]
+The deduction covers the bound just obtained and the rounding in
+the test itself. Since $|b_j|<1$, conversion of $b_j$ costs less than
+$2^{-53}$. Thus acceptance implies $J'_j>b_j-10^{-5}$.
+\paragraph{Verification of the boxes.}
+The driver \path{sectors.py} constructs 54 rectangular ranges in
+$(m,M,\delta)$ from \eqref{eq:boxes}--\eqref{eq:longrows}.
+Rows 0 through 8 use respectively
+$2,2,2,3,7,6,20,6,6$ ranges. Row 3 reuses the short interval,
+row 4 splits arm 0 at $.898$, and row 6 pairs eight common valley
+intervals on arms 0 and 5 with four other arm bounds.
+The verifier \path{sectors.cpp} covers each by closed cubes of side
+$.020$. For $M$ and $\delta$ the last cube ends at the upper
+endpoint and can overlap its predecessor. The $m$ range is padded
+upwards when necessary. Starting with $N=32$ or 48 angular intervals
+and one midpoint subdivision of the radial polynomials, we bisect
+all three outer variables if a comparison fails. At finer scales
+we also allow $N=80,160$ and two or three radial subdivisions.
+For an arm $j\ne0$ with center $\delta<.015$ and half-width
+at most $.00125$, we may split only the $\delta$ interval into
+four or eight pieces with $N=72,120$ respectively. This counts
+as one accepted leaf only if every piece passes. Any unresolved cube of half-width $.000625$ is a failure.
+We ran \path{certificate/verify.py} on macOS arm64 with Python
+3.9.6, NumPy 2.0.2 and GNU C++ 15.2.0 in C++17 mode with OpenMP.
+Assertions were enabled. The driver disables fast math, contraction
+and reassociation and enables rounding-mode support.
+All nine stages passed. The 54 six-sector comparisons covered
+$279\,116$ initial cubes. The run recorded $1\,143\,861$ accepted leaves
+and no unresolved leaves. The subdivision counts can vary with the local choices of
+$f,j_*,h_*$ in \eqref{sm:F} and of the coefficients of $g$
+in \eqref{sm:lengthprice}.
+
+\subsection{Common coefficients on the six rays}\label{app:templates}
+Each column lists $10^6 X_i$ for the indicated row of
+\eqref{eq:shortrows} or \eqref{eq:longrows}. The six arms share
+these data in \eqref{sm:F}--\eqref{eq:phiprime}. Omitted entries
+are zero.
+\begingroup\small
+\[
+\begin{array}{r|rrrrr}
+\text{index}&\text{row }0&\text{row }1&\text{row }2&\text{row }3&\text{row }4\\\hline
+0&4570374&3332811&2342772&1828003&2192406\\
+1&-7203671&-5421579&-4158398&-3477415&-4261889\\
+2&1366447&951571&742878&738757&834201\\
+3&1400000&1400000&1400000&1400000&1400000\\
+4&1402746&679932&74489&-144745&169091\\
+5&-1461849&-977868&-548801&-395191&-617343\\
+6&-405554&-665227&-581407&-375672&-328753\\
+7&-2958157&-1799742&530235&1140075&2044189\\
+8&10000000&6420932&211072&-423074&-2299486\\
+9&-5827874&-3894480&-307874&-157164&833390\\
+10&289692&190501&181562&208761&-82618\\
+11&3403537&3234500&2748268&2498282&2753244\\
+12&968443&176506&17494&62004&-217113\\
+13&-1814731&-1208022&-937729&-890937&-775659\\
+14&42040&-122332&-175260&-81659&-109596\\
+15&3188033&1132856&290180&-73889&-589497\\
+16&5506930&7253007&5917053&4430602&6286041\\
+17&-5120692&-5601476&-4330090&-3136879&-4263577\\
+18&-38306&-500379&-374741&-270250&259490\\
+19&0&0&0&0&9947\\
+20&0&0&0&0&-248776\\
+21&0&0&0&0&-131371\\
+22&0&0&0&0&-74953\\
+23&0&0&0&0&-44629\\
+24&0&0&0&0&-21521\\
+25&0&0&0&0&-53460\\
+26&0&0&0&0&26311\\
+27&0&0&0&0&88314\\
+28&0&0&0&0&49122\\
+29&0&0&0&0&26655\\
+30&0&0&0&0&-11309
+\end{array}
+\]
+\[
+\begin{array}{r|rrrr}
+\text{index}&\text{row }5&\text{row }6&\text{row }7&\text{row }8\\\hline
+0&2031034&2089340&3543309&3134815\\
+1&-3988614&-4189078&-7163616&-6416878\\
+2&767124&822014&998866&939402\\
+3&1400000&1400000&1400000&1400000\\
+4&36409&78463&648439&460030\\
+5&-520763&-544244&-878984&-751616\\
+6&-362634&-270613&-482946&-432605\\
+7&1753218&2004072&5639670&4802013\\
+8&-1484927&-1709826&-5317982&-4270980\\
+9&311303&337967&1194763&828447\\
+10&-169738&-132787&315590&225945\\
+11&2638099&2673492&3556484&3287515\\
+12&-203067&-228928&-667645&-555449\\
+13&-749537&-729560&-685321&-670413\\
+14&-172523&-84422&-198450&-187006\\
+15&-741240&-753682&-1206146&-173190\\
+16&6312955&5943186&8293810&5638343\\
+17&-4248064&-4048519&-5536825&-3956202\\
+18&364346&238745&322413&373962\\
+19&34802&23596&-54872&-60675\\
+20&-227646&-180458&-330849&-266219\\
+21&-122554&-92514&-62290&-54099\\
+22&-66657&-45011&-45112&-65738\\
+23&-10377&-13864&34959&17133\\
+24&40854&11123&221993&153947\\
+25&-84637&-88778&-217045&-207732\\
+26&6639&-25496&794&12088\\
+27&79968&39355&85583&81924\\
+28&25643&20667&6018&11015\\
+29&4676&7343&-61512&-40246\\
+30&-25293&-23589&-59068&-58474\\
+31&0&0&1031851&812924\\
+32&0&0&32085&-59583\\
+33&0&0&-442436&-449555\\
+34&0&0&-10805&-101565\\
+35&0&0&339229&121410\\
+36&0&0&61657&-2911\\
+37&0&0&1346863&411504\\
+38&0&0&674487&673505\\
+39&0&0&-794717&-505864\\
+40&0&0&-590041&715040\\
+41&0&0&-209131&-485792\\
+42&0&0&-536446&244753
+\end{array}
+\]
+\endgroup
+
+\begin{thebibliography}{99}
+
+\bibitem{OW} M.~S. Ashbaugh, R.~D. Benguria, R.~S. Laugesen and T.~Weidl (eds.),
+\href{https://doi.org/10.4171/OWR/2009/06}{\emph{Low eigenvalues of Laplace and Schr\"odinger operators}},
+Oberwolfach Rep. \textbf{6} (2009), 355--428.
+
+\bibitem{BK} F.~Barthe and B.~Klartag,
+\href{https://www.weizmann.ac.il/math/klartag/sites/math.klartag/files/uploads/64-1-31.pdf}{\emph{Spectral gaps, symmetries and log-concave perturbations}},
+Bull. Hellenic Math. Soc. \textbf{64} (2020), 1--31.
+
+\bibitem{BHM} B.~Bogosel, A.~Henrot and M.~Michetti,
+\href{https://doi.org/10.1137/24M1641099}{\emph{Optimization of Neumann eigenvalues under convexity and geometric constraints}},
+SIAM J. Math. Anal. \textbf{56} (2024), 7327--7349.
+
+\bibitem{CCG} S.~Campi, A.~Colesanti and P.~Gronchi,
+\href{https://www.openstarts.units.it/items/ac389773-c662-480b-986a-f7e12e2a9494}{\emph{A note on Sylvester's problem for random polytopes in a convex body}},
+Rend. Istit. Mat. Univ. Trieste \textbf{31} (1999), 79--94.
+
+\bibitem{DS} G.~Dai and Y.~Sun,
+\emph{Sharp Neumann eigenvalue means on triangles},
+\href{https://arxiv.org/abs/2609.38953}{arXiv:2609.38953} (2026).
+
+\bibitem{EO} R.~Endo and B.~Osting,
+\emph{Maximizing the fundamental Laplace--Neumann eigenvalue on quadrilaterals},
+\href{https://arxiv.org/abs/2609.02784}{arXiv:2609.02784} (2026).
+
+\bibitem{HGL} R.~Gastaldello, A.~Henrot and I.~Lucardesi,
+\href{https://doi.org/10.68381/jca31029}{\emph{About the Blaschke--Santal\'o diagram of area, perimeter and moment of inertia}},
+J. Convex Anal. \textbf{31} (2024), 563--602.
+
+\bibitem{AIM} A.~Henrot,
+\href{https://aimath.org/pastworkshops/symmetrybreakingrep.pdf}{\emph{Geometric inequality with moment of inertia}},
+in \emph{Symmetry-breaking of optimal shapes}, American Institute
+of Mathematics workshop summary (2024), p.~5.
+
+\bibitem{HLL} A.~Henrot, A.~Lemenant and I.~Lucardesi,
+\href{https://doi.org/10.1090/tran/9074}{\emph{An isoperimetric problem with two distinct solutions}},
+Trans. Amer. Math. Soc. \textbf{377} (2024), 2367--2411.
+
+\bibitem{Klartag} B.~Klartag,
+\href{https://doi.org/10.1007/s00440-008-0158-6}{\emph{A Berry--Esseen type inequality for convex bodies with an unconditional basis}},
+Probab. Theory Related Fields \textbf{145} (2009), 1--33.
+
+\bibitem{KS} E.~T. Kornhauser and I.~Stakgold,
+\href{https://doi.org/10.1002/sapm195231145}{\emph{A variational theorem for $\nabla^2 u+\lambda u=0$ and its application}},
+J. Math. Phys. \textbf{31} (1952), 45--54.
+
+\bibitem{Kroger} P.~Kr\"oger,
+\href{https://doi.org/10.1090/S0002-9939-99-04804-2}{\emph{On upper bounds for high order Neumann eigenvalues of convex domains in Euclidean space}},
+Proc. Amer. Math. Soc. \textbf{127} (1999), 1665--1669.
+
+\bibitem{LS} R.~S. Laugesen and B.~A. Siudeja,
+\href{https://doi.org/10.1063/1.3246834}{\emph{Maximizing Neumann fundamental tones of triangles}},
+J. Math. Phys. \textbf{50} (2009), 112903.
+
+\bibitem{LR} C.~L\'ena and J.~Rohleder,
+\href{https://doi.org/10.1007/s13324-024-00900-7}{\emph{Estimates for the lowest Neumann eigenvalues of parallelograms and domains of constant width}},
+Anal. Math. Phys. \textbf{14} (2024), Paper No.~42.
+
+\bibitem{LX} S.~Luo and B.~Xie,
+\emph{The regular $N$-gon maximizes first positive Neumann eigenvalue
+among simple polygons with at most $N$ sides and fixed area},
+\href{https://arxiv.org/abs/2611.26729}{arXiv:2611.26729} (2026).
+
+\bibitem{Polya55} G.~P\'olya,
+\href{https://doi.org/10.1007/BF02564274}{\emph{More isoperimetric inequalities proved and conjectured}},
+Comment. Math. Helv. \textbf{29} (1955), 112--119.
+
+\bibitem{Polya} G.~P\'olya,
+\href{https://annalesm.elte.hu/annales03-04-1960-61/Annales_1960-61_T-III-IV.pdf}{\emph{On the role of the circle in certain variational problems}},
+Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math. \textbf{3--4}
+(1960/61), 233--239.
+
+\bibitem{Raiko} A.~Raiko,
+\emph{Comparison of the first positive Neumann eigenvalues for rectangles and special parallelograms},
+\href{https://arxiv.org/abs/1810.07025}{arXiv:1810.07025} (2018).
+
+\bibitem{Reilly} R.~C. Reilly,
+\href{https://doi.org/10.1512/iumj.1977.26.26036}{\emph{Applications of the Hessian operator in a Riemannian manifold}},
+Indiana Univ. Math. J. \textbf{26} (1977), 459--472.
+
+\bibitem{Szego} G.~Szeg\H{o},
+\href{https://doi.org/10.1512/iumj.1954.3.53017}{\emph{Inequalities for certain eigenvalues of a membrane of given area}},
+J. Rational Mech. Anal. \textbf{3} (1954), 343--356.
+
+\bibitem{Weinberger} H.~F. Weinberger,
+\href{https://doi.org/10.1512/iumj.1956.5.55021}{\emph{An isoperimetric inequality for the $N$-dimensional free membrane problem}},
+J. Rational Mech. Anal. \textbf{5} (1956), 633--636.
+\end{thebibliography}
+\end{document}
