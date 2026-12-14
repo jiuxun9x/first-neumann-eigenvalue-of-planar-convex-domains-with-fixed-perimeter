@@ -10,9 +10,15 @@ This repository contains the preprint *The first positive Neumann eigenvalue at 
 
 ## Research Status and Disclaimer
 
+> The mathematical manuscript in this repository is primarily AI-generated. The maintainer is responsible only for curating and publishing these materials and has not independently verified the proofs or conclusions.
+>
+> All results should still be treated as tentative claims rather than established theorems, with no guarantee of correctness, completeness, originality, or reliability. Independent human verification, critique, corrections, and counterexamples are welcome. Hosting these materials does not imply traditional mathematical authorship.
+
 The maintainer reports that **GPT-6.3 Astra (Max)** developed and reviewed the original proofs. **OpenAI Codex using GPT-6.3 Astra (Max)** revised the manuscript, derived the scalar argument in Section 3.1, and updated and ran the verification programs. Additional AI reviewers examined the mathematics, exposition, and calculations.
 
-All nine verification stages passed locally under the arithmetic assumptions in Appendix C.3. The implementation has not been formally verified. The maintainer curates and publishes this AI-generated manuscript. The results remain provisional pending independent human review. Corrections and counterexamples are welcome.
+All nine verification stages passed locally under the arithmetic assumptions in Appendix C.3. The implementation has not been formally verified. Independent human review of the proofs remains outstanding.
+
+## Reproduction
 
 From the repository root, run `python3 -B certificate/verify.py` with Python 3.9 or later, NumPy, and GNU C++ with OpenMP support. The verification code uses assertions and strict floating-point settings. Run `shasum -a 256 -c SHA256SUMS` to check the files.
 
